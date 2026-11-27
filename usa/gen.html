@@ -30,8 +30,8 @@ if($('img').value)p.set('img',$('img').value);$('link').value=base+'?'+p.toStrin
 const B=$('b').value,u=$('link').value;
 const kw={build:['techos','roofing'],clean:['limpieza de casas','house cleaning'],lawn:['jardinería','lawn care'],food:['comida','food truck'],detail:['lavado de autos','mobile detailing']}[$('n').value],ci=$('c').value.split(',')[0];
 $('msg').value=$('l').value=='es'
-?`Busqué "${kw[0]} en ${ci}" en Google y ${B} no sale. Salen 3 de tu competencia, y esos clientes se los están llevando ellos.\n\nYa te hice tu página para arreglarlo. Además hace que tus clientes regresen: se registran, juntan sellos y les llega recordatorio para volver a contratarte. Está lista y con tu nombre:\n${u}\n\n¿Te la dejo prendida hoy?`
-:`Searched "${kw[1]} ${ci}" on Google and ${B} doesn't show up. Your competitors do, and they're getting those calls.\n\nI already built your website to fix that. It also brings your customers back: VIP rewards, reminders to rebook and referrals. It's ready with your name on it:\n${u}\n\nWant me to turn it on today?`;
+?`Hola, busqué "${kw[0]} en ${ci}" en Google y ${B} no sale. Salen 3 de tu competencia y se están llevando esos clientes.\n\nYa te hice tu página para arreglarlo, lista con tu nombre:\n${u}\n\nAdemás hace que tus clientes regresen: se registran, juntan sellos y les llega recordatorio para volver a contratarte.\n\nBlack Friday: $250 USD pago único (normal $600) + dominio GRATIS 1 año. Solo hoy. ¿Te la prendo?`
+:`Hey, I searched "${kw[1]} ${ci}" on Google and ${B} doesn't show up. 3 competitors do, and they're getting those calls.\n\nI already built your website, ready with your name on it:\n${u}\n\nIt also brings customers back: VIP rewards, rebooking reminders and referrals.\n\nBlack Friday: $250 one-time (reg. $600) + FREE domain for 1 year. Today only. Want me to turn it on?`;
 $('out').style.display='block';$('out').scrollIntoView()}
 function send(){const t=$('t').value.replace(/\D/g,'').slice(-10);open('https://wa.me/1'+t+'?text='+encodeURIComponent($('msg').value))}
 </script></body></html>
