@@ -19,8 +19,8 @@ button{width:100%;padding:15px;border:0;border-radius:12px;font-size:17px;font-w
 <label>Link de la demo</label><input id="link" readonly>
 <button class="b" onclick="open(link.value)">👀 Ver demo</button>
 <label>Mensaje</label><textarea id="msg" rows="7"></textarea>
-<button class="g" onclick="send()">💬 Mandar por WhatsApp</button>
-<button class="b" onclick="navigator.clipboard.writeText(msg.value)">📋 Copiar mensaje (Messenger)</button>
+<button class="g" onclick="send()">💬 WhatsApp (solo latinos)</button>
+<button class="b" onclick="navigator.clipboard.writeText(msg.value)">📋 Copiar para Messenger (gringos)</button>
 </div>
 <script>
 const $=i=>document.getElementById(i);try{$('w').value=localStorage.getItem('w')||''}catch(e){}
