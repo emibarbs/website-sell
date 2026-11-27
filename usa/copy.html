@@ -1,0 +1,8 @@
+<!DOCTYPE html><html><body style="font-family:Arial;padding:20px">
+<button id="b1" style="font-size:22px;padding:20px">Copiar imagen 1</button>
+<button id="b2" style="font-size:22px;padding:20px">Copiar imagen 2</button>
+<p id="s"></p>
+<script>
+async function cp(n){try{const r=await fetch('post'+n+'.png');const b=await r.blob();await navigator.clipboard.write([new ClipboardItem({'image/png':b})]);s.textContent='Copiada '+n}catch(e){s.textContent='Error '+e}}
+b1.onclick=()=>cp(1);b2.onclick=()=>cp(2);
+</script></body></html>
