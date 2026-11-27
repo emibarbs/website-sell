@@ -138,7 +138,7 @@ $('svc').innerHTML=x.s.map(s=>'<div class="card"><div class="i">'+s[0]+'</div><h
 $('why').innerHTML=g.why.map(s=>'<div class="card"><div class="i">'+s[0]+'</div><h3>'+s[1]+'</h3><p>'+s[2]+'</p></div>').join('');
 $('qs').innerHTML='<option>'+x.svc+'</option>'+x.s.map(s=>'<option>'+s[1]+'</option>').join('');
 $('mS').textContent=x.rem;$('fS').textContent=x.ref;
-$('revs').innerHTML=g.revs.map(r=>'<div class="rev"><div class="stars">★★★★★</div><p>"'+r[1]+'"</p><b>'+r[0]+'</b></div>').join('');
+$('revs').innerHTML=g.revs.map(r=>'<div class="rev"><div class="stars">★★★★★</div><p>"'+r[1]+'"</p><b>'+r[0]+'</b> <small style="color:#94a3b8">'+(L=='en'?'(sample review)':'(reseña de ejemplo)')+'</small></div>').join('');
 $('ft').textContent=g.ft;$('fw').href=wa(g.msg);
 ['pT','pS','pl','pd','pb'].forEach(k=>$(k).textContent=g[k]);
 $('gal').innerHTML=(IMG?[IMG]:[]).concat(n.gal.map(i=>U+i+'?w=600&h=450&fit=crop&q=70')).slice(0,6).map(u=>'<img alt="" src="'+u+'" onerror="this.remove()">').join('');show();}
