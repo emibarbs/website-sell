@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Website</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--c:#e8590c;--d:#111827;--l:#f8fafc}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;color:var(--d);background:#fff;line-height:1.5}
+a{color:inherit;text-decoration:none}
+.bar{background:#000;color:#fff;font-size:13px;text-align:center;padding:8px 12px}
+.bar b{color:#fde047}
+nav{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;position:sticky;top:0;background:#fff;z-index:9;box-shadow:0 1px 8px #0001}
+.logo{font-weight:800;font-size:20px}.logo span{color:var(--c)}
+.lang{border:1px solid #ddd;border-radius:20px;padding:4px 12px;font-size:13px;background:#fff;cursor:pointer}
+.hero{position:relative;min-height:78vh;display:flex;align-items:center;padding:40px 20px;color:#fff;background:linear-gradient(135deg,var(--d),var(--c))}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35}
+.hero div{position:relative;max-width:720px}
+.tag{display:inline-block;background:var(--c);padding:4px 12px;border-radius:20px;font-size:13px;font-weight:600;margin-bottom:14px}
+h1{font-size:clamp(32px,7vw,56px);line-height:1.1;font-weight:800;margin-bottom:14px}
+.hero p{font-size:18px;opacity:.95;margin-bottom:24px}
+.btn{display:inline-block;background:var(--c);color:#fff;font-weight:700;padding:14px 24px;border-radius:12px;border:0;font-size:16px;cursor:pointer;margin:4px 6px 4px 0}
+.btn.w{background:#fff;color:var(--d)}
+.btn.g{background:#16a34a}
+section{padding:56px 20px;max-width:1080px;margin:auto}
+h2{font-size:30px;font-weight:800;margin-bottom:8px}
+.sub{color:#555;margin-bottom:28px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--l);border-radius:16px;padding:22px;border:1px solid #eee}
+.card .i{font-size:30px;margin-bottom:8px}
+.card h3{font-size:18px;margin-bottom:6px}
+.trust{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:18px;background:var(--l)}
+.trust span{background:#fff;border-radius:20px;padding:6px 14px;font-size:14px;font-weight:600;border:1px solid #eee}
+.dark{background:var(--d);color:#fff;max-width:none}
+.dark .in{max-width:1080px;margin:auto}
+.dark .card{background:#1f2937;border-color:#374151;color:#fff}
+.dark .sub{color:#cbd5e1}
+input,select,textarea{width:100%;padding:13px;border:1px solid #ccc;border-radius:10px;font-size:16px;margin-bottom:10px;font-family:inherit}
+.stamps{display:flex;gap:8px;margin:14px 0;flex-wrap:wrap}
+.st{width:44px;height:44px;border-radius:50%;border:2px dashed #94a3b8;display:flex;align-items:center;justify-content:center;font-size:20px}
+.st.on{background:var(--c);border:2px solid var(--c)}
+.rev{background:#fff;border:1px solid #eee;border-radius:16px;padding:18px}
+.stars{color:#f59e0b;font-size:18px}
+.float{position:fixed;right:16px;bottom:16px;display:flex;flex-direction:column;gap:10px;z-index:20}
+.float a{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 6px 18px #0003;background:#16a34a}
+.float a.c{background:var(--c)}
+footer{background:#000;color:#aaa;text-align:center;padding:28px 20px 90px;font-size:14px}
+.hide{display:none}
+.gal{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;display:block}
+.steps{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));counter-reset:s}
+.step{padding:20px;border-radius:16px;background:var(--l);border:1px solid #eee}
+.step b{display:inline-flex;width:36px;height:36px;border-radius:50%;background:var(--c);color:#fff;align-items:center;justify-content:center;margin-bottom:8px}
+.area span{display:inline-block;margin:4px;padding:8px 14px;border-radius:20px;background:var(--l);border:1px solid #eee;font-weight:600}
+details{border-bottom:1px solid #eee;padding:16px 0}summary{font-weight:700;cursor:pointer;font-size:17px}details p{margin-top:8px;color:#444}
+.ok{color:#16a34a;font-weight:600}
+</style>
+</head>
+<body>
+<div class="bar" id="bar"></div>
+<nav><div class="logo" id="logo"></div><button class="lang" onclick="setL(L=='en'?'es':'en')" id="lb">ES</button></nav>
+
+<header class="hero"><img id="himg" alt="" onerror="this.remove()"><div>
+<span class="tag" id="htag"></span><h1 id="h1"></h1><p id="hp"></p>
+<a class="btn" href="#quote" id="b1"></a><a class="btn w" href="#club" id="b3"></a> <a class="btn w" id="b2" style="display:none"></a></div></header>
+
+<div class="trust" id="trust"></div>
+
+<section id="club" style="background:var(--l);max-width:none"><div style="max-width:1080px;margin:auto">
+<h2 id="cT"></h2><p class="sub" id="cS"></p>
+<div class="grid">
+<div class="card" style="background:#fff">
+ <div id="reg"><h3 id="rT"></h3><input id="rn"><input id="rp" type="tel"><button class="btn" onclick="reg()" id="rb"></button></div>
+ <div id="me" class="hide"><h3 id="hi"></h3><div class="stamps" id="stp"></div><p id="sl"></p><button class="btn" onclick="addS()" id="ab"></button><p style="font-size:12px;color:#777;margin-top:6px" id="an"></p></div>
+</div>
+<div class="card" style="background:#fff"><div class="i">🔔</div><h3 id="mT"></h3><p id="mS" style="margin-bottom:12px"></p><button class="btn" onclick="rem()" id="mb"></button><p id="mo" class="ok"></p></div>
+<div class="card" style="background:#fff"><div class="i">🎁</div><h3 id="fT"></h3><p id="fS" style="margin-bottom:12px"></p><button class="btn g" onclick="refer()" id="fb"></button></div>
+<div class="card" style="background:var(--d);color:#fff"><div class="i">👑</div><h3 id="pl"></h3><p id="pd" style="margin-bottom:12px"></p><button class="btn" onclick="plan()" id="pb"></button></div>
+</div></div></section>
+
+<section><h2 id="sT"></h2><p class="sub" id="sS"></p><div class="grid" id="svc"></div></section>
+
+<section style="padding-top:0"><h2 id="pT"></h2><p class="sub" id="pS"></p><div class="gal" id="gal"></div></section>
+
+<section class="dark"><div class="in"><h2 id="wT"></h2><p class="sub" id="wS"></p><div class="grid" id="why"></div></div></section>
+
+<section id="quote"><h2 id="qT"></h2><p class="sub" id="qS"></p>
+<div class="card"><input id="qn"><input id="qp" type="tel"><select id="qs"></select><textarea id="qm" rows="3"></textarea><button class="btn g" onclick="quote()" id="qb"></button></div></section>
+
+
+<section><h2 id="vT"></h2><p class="sub" id="vS"></p><div class="grid" id="revs"></div>
+<p style="margin-top:20px"><a class="btn" id="gb" target="_blank"></a></p></section>
+
+<div class="float"><a id="fw" target="_blank">💬</a><a class="c" id="fc">📞</a></div>
+<footer id="ft"></footer>
+
+<script>
+const q=new URLSearchParams(location.search);
+const N=q.get('n')||'build',B=q.get('b')||'Your Business',T=(q.get('t')||'0000000000').replace(/\D/g,''),C=q.get('c')||'Texas',W=(q.get('w')||'').replace(/\D/g,''),IMG=q.get('img');
+let L=q.get('l')||'en';
+const U='https://images.unsplash.com/';
+const NI={
+build:{col:'#e8590c',i:'🏠',img:'photo-1632759145351-1d592919f522',gal:['photo-1584622650111-993a426fbf0a', 'photo-1556911220-bff31c812dba', 'photo-1600585154340-be6161a56a0c', 'photo-1600607687939-ce8a6c25118c', 'photo-1504307651254-35680f356dfd', 'photo-1552321554-5fefe8c9ef14'],
+ en:{tag:'Licensed & Insured',h:'Roofing, Remodeling & Construction in '+C,p:'Quality work, honest prices and free estimates. We show up on time and finish on time.',s:[['🏠','Roofing','Repairs, replacements and inspections.'],['🛁','Remodeling','Kitchens, bathrooms and full homes.'],['🧱','Concrete','Driveways, patios and foundations.'],['🎨','Painting','Interior and exterior, clean finish.']],svc:'Service',rem:'Free roof & home check-up in 6 months',months:6,stamp:'Every 5th job gets 10% off',ref:'Refer a neighbor: you both get $100 off'},
+ es:{tag:'Con licencia y seguro',h:'Techos, Remodelación y Construcción en '+C,p:'Trabajo de calidad, precios honestos y estimados gratis. Llegamos a tiempo y terminamos a tiempo.',s:[['🏠','Techos','Reparación, cambio e inspección.'],['🛁','Remodelación','Cocinas, baños y casas completas.'],['🧱','Concreto','Entradas, patios y cimientos.'],['🎨','Pintura','Interior y exterior, acabado limpio.']],svc:'Servicio',rem:'Revisión gratis de techo y casa en 6 meses',stamp:'Cada 5to trabajo con 10% de descuento',ref:'Recomienda a un vecino: los dos ganan $100 de descuento'}},
+clean:{col:'#0891b2',i:'✨',img:'photo-1527515637462-cff94eecc1ac',gal:['photo-1600566753190-17f0baa2a6c3', 'photo-1556911220-bff31c812dba', 'photo-1584622650111-993a426fbf0a', 'photo-1600607687939-ce8a6c25118c', 'photo-1628177142898-93e36e4e3a50', 'photo-1584820927498-cfe5211fd8bf'],
+ en:{tag:'Trusted by local families',h:'House & Office Cleaning in '+C,p:'Spotless homes, flexible schedules and a team you can trust with your keys.',s:[['🧽','Deep Cleaning','Top to bottom, every corner.'],['🏢','Office Cleaning','Weekly or daily plans.'],['📦','Move In / Out','Ready for the next chapter.'],['🪟','Windows','Streak-free, inside and out.']],svc:'Service',rem:'Remind me to book my next cleaning',months:1,stamp:'Your 5th cleaning is 50% off',ref:'Refer a friend: you both get $25 off'},
+ es:{tag:'La confianza de las familias',h:'Limpieza de Casas y Oficinas en '+C,p:'Casas impecables, horarios flexibles y un equipo de confianza.',s:[['🧽','Limpieza profunda','De arriba a abajo, cada rincón.'],['🏢','Oficinas','Planes semanales o diarios.'],['📦','Mudanzas','Lista para entrar o entregar.'],['🪟','Ventanas','Sin marcas, por dentro y por fuera.']],svc:'Servicio',rem:'Recuérdame agendar mi próxima limpieza',stamp:'Tu 5ta limpieza a mitad de precio',ref:'Recomienda a un amigo: los dos ganan $25'}},
+lawn:{col:'#16a34a',i:'🌿',img:'photo-1585320806297-9794b3e4eeae',gal:['photo-1600585154340-be6161a56a0c', 'photo-1617576683096-00fc8eecb3af', 'photo-1621460248083-6271cc4437a8', 'photo-1611843467160-25afb8df1074', 'photo-1416879595882-3373a0480b5b', 'photo-1585320806297-9794b3e4eeae'],
+ en:{tag:'Weekly & one-time service',h:'Lawn Care & Landscaping in '+C,p:'The best-looking yard on the block, without lifting a finger.',s:[['🌱','Lawn Mowing','Weekly, bi-weekly or one time.'],['🌳','Tree Trimming','Safe and clean.'],['🪴','Landscaping','Design, plants and mulch.'],['💦','Pressure Washing','Driveways, decks and fences.']],svc:'Service',rem:'Remind me for my next yard service',months:1,stamp:'Every 6th cut is FREE',ref:'Refer a neighbor: you both get a free cut'},
+ es:{tag:'Servicio semanal o único',h:'Jardinería y Paisajismo en '+C,p:'La yarda más bonita de la cuadra, sin que muevas un dedo.',s:[['🌱','Corte de pasto','Semanal, quincenal o una vez.'],['🌳','Poda de árboles','Seguro y limpio.'],['🪴','Paisajismo','Diseño, plantas y mulch.'],['💦','Lavado a presión','Entradas, decks y cercas.']],svc:'Servicio',rem:'Recuérdame mi próximo servicio de yarda',stamp:'Cada 6to corte GRATIS',ref:'Recomienda a un vecino: los dos ganan un corte gratis'}},
+food:{col:'#dc2626',i:'🌮',img:'photo-1613514785940-daed07799d9b',gal:['photo-1565299585323-38d6b0865b47', 'photo-1551504734-5ee1c4a1479b', 'photo-1599974579688-8dbdd335c77f', 'photo-1565123409695-7b5ef63a2efb', 'photo-1504674900247-0877df9cc836', 'photo-1613514785940-daed07799d9b'],
+ en:{tag:'Fresh every day',h:'The Best Food in '+C,p:'Authentic flavor, made fresh. Order ahead, cater your event or find us today.',s:[['🌮','Daily Menu','Made fresh every morning.'],['🎉','Catering','Parties, offices and events.'],['📲','Order Ahead','Skip the line.'],['📍','Find Us','Weekly locations.']],svc:'Order',rem:'Send me this week’s menu reminder',months:0,stamp:'Your 10th order is FREE',ref:'Share with a friend: you both get a free drink'},
+ es:{tag:'Fresco todos los días',h:'La Mejor Comida en '+C,p:'Sabor auténtico, hecho al momento. Ordena antes, pide catering o encuéntranos hoy.',s:[['🌮','Menú del día','Hecho fresco cada mañana.'],['🎉','Catering','Fiestas, oficinas y eventos.'],['📲','Ordena antes','Sin hacer fila.'],['📍','Ubicaciones','Dónde estamos cada semana.']],svc:'Pedido',rem:'Recuérdame el menú de esta semana',stamp:'Tu 10ma orden es GRATIS',ref:'Comparte con un amigo: los dos ganan una bebida'}},
+detail:{col:'#2563eb',i:'🚗',img:'photo-1520340356584-f9917d1eea6f',gal:['photo-1601362840469-51e4d8d58785', 'photo-1552930294-6b595f4c2974', 'photo-1520340356584-f9917d1eea6f'],
+ en:{tag:'We come to you',h:'Mobile Car Detailing in '+C,p:'Showroom shine at your home or office. Book in 30 seconds.',s:[['🚗','Full Detail','Inside and out.'],['🧼','Exterior Wash & Wax','Deep shine and protection.'],['💺','Interior','Seats, carpets and odor removal.'],['🛡️','Ceramic Coating','Long-lasting protection.']],svc:'Service',rem:'Remind me for my next detail',months:1,stamp:'Your 5th detail is 50% off',ref:'Refer a friend: you both get $20 off'},
+ es:{tag:'Vamos a donde estés',h:'Detallado de Autos a Domicilio en '+C,p:'Brillo de agencia en tu casa u oficina. Agenda en 30 segundos.',s:[['🚗','Detallado completo','Por dentro y por fuera.'],['🧼','Lavado y cera','Brillo y protección.'],['💺','Interiores','Asientos, alfombras y olores.'],['🛡️','Cerámico','Protección que dura.']],svc:'Servicio',rem:'Recuérdame mi próximo detallado',stamp:'Tu 5to detallado a mitad de precio',ref:'Recomienda a un amigo: los dos ganan $20'}}
+};
+const G={
+en:{b1:'Get a FREE Estimate',b2:'Call now',b3:'🎁 Join VIP Club',trust:['⭐ 5.0 Rated','✅ Free Estimates','🛡️ Insured','💬 Se habla Español','⏱️ Fast Response'],sT:'Our Services',sS:'Everything you need, done right the first time.',wT:'Why customers choose us',wS:'Real people, real work, real results.',why:[['💰','Fair, upfront prices','No surprises on your bill.'],['⏱️','Fast response','We answer the same day.'],['⭐','Guaranteed work','We fix it if you are not happy.']],qT:'Free Estimate in Minutes',qS:'Send your request and we reply on WhatsApp today.',qn:'Your name',qp:'Phone',qm:'Tell us what you need',qb:'Send on WhatsApp',cT:'Customers who come back save more',cS:'Join our VIP club: rewards, reminders and perks for loyal customers.',pl:'VIP Monthly Plan',pd:'Priority service, 15% off every job and a free yearly check-up.',pb:'I want the VIP plan',rT:'Join free and start earning rewards',rn:'Your name',rp:'Phone',rb:'Join the club',hi:'Welcome back, ',ab:'+ Add stamp (demo)',an:'In the real site the owner adds stamps after each service.',mT:'Never forget',mb:'Add to my calendar',mo:'Reminder saved ✓',fT:'Refer & save',fb:'Share on WhatsApp',vT:'What our customers say',vS:'Rated 5 stars by families in '+C,gb:'⭐ Leave us a Google review',revs:[['Maria G.','Amazing work, on time and very clean. 100% recommended!'],['James R.','Fair price and great communication. Will hire again.'],['Luis P.','Excelente servicio, muy profesionales.']],bar:'Demo made for <b>'+B+'</b>. Black Friday: <b>$250</b> (reg. $600)',bw:'Activate my website',ft:'© 2026 '+B+' · '+C+' · All rights reserved',msg:'Hi! I want a free estimate.',pT:'Recent Projects',pS:'Real work, real results.',hT:'How it works',hS:'Simple, fast and stress-free.',st:[['Request','Send your request or call us. Takes 30 seconds.'],['Free estimate','We reply the same day with a clear price.'],['Done right','We finish on time and make sure you love it.']],aT:'Areas we serve',aS:'Proudly serving '+C+' and surrounding areas.',ar:[C,'Nearby suburbs','Up to 30 miles','Same-week availability'],zT:'Frequently asked questions',faq:[['Is the estimate really free?','Yes. No cost and no obligation.'],['How fast can you start?','Most jobs start within the same week.'],['Do you offer a guarantee?','Yes. If something is not right, we come back and fix it.'],['Do you speak Spanish?','Yes, hablamos español.']]},
+es:{b1:'Estimado GRATIS',b2:'Llamar ahora',b3:'🎁 Club VIP',trust:['⭐ Calificación 5.0','✅ Estimados gratis','🛡️ Asegurados','💬 We speak English','⏱️ Respuesta rápida'],sT:'Nuestros Servicios',sS:'Todo lo que necesitas, bien hecho a la primera.',wT:'Por qué nos eligen',wS:'Gente real, trabajo real, resultados reales.',why:[['💰','Precios justos y claros','Sin sorpresas en tu cuenta.'],['⏱️','Respuesta rápida','Contestamos el mismo día.'],['⭐','Trabajo garantizado','Si no quedas feliz, lo arreglamos.']],qT:'Estimado Gratis en Minutos',qS:'Manda tu solicitud y te contestamos hoy por WhatsApp.',qn:'Tu nombre',qp:'Teléfono',qm:'Cuéntanos qué necesitas',qb:'Enviar por WhatsApp',cT:'Si regresas, ahorras más',cS:'Únete a nuestro club VIP: recompensas, recordatorios y beneficios para clientes frecuentes.',pl:'Plan VIP mensual',pd:'Servicio prioritario, 15% de descuento en cada trabajo y revisión anual gratis.',pb:'Quiero el plan VIP',rT:'Regístrate gratis y gana recompensas',rn:'Tu nombre',rp:'Teléfono',rb:'Unirme al club',hi:'Bienvenido de nuevo, ',ab:'+ Agregar sello (demo)',an:'En el sitio real el dueño agrega el sello después de cada servicio.',mT:'Que no se te olvide',mb:'Agregar a mi calendario',mo:'Recordatorio guardado ✓',fT:'Recomienda y ahorra',fb:'Compartir por WhatsApp',vT:'Lo que dicen nuestros clientes',vS:'5 estrellas de familias en '+C,gb:'⭐ Déjanos tu reseña en Google',revs:[['María G.','Trabajo increíble, a tiempo y muy limpio. ¡100% recomendado!'],['James R.','Precio justo y buena comunicación. Los vuelvo a contratar.'],['Luis P.','Excelente servicio, muy profesionales.']],bar:'Demo hecha para <b>'+B+'</b>. Black Friday: <b>$250 USD</b> (antes $600)',bw:'Activar mi página',ft:'© 2026 '+B+' · '+C+' · Todos los derechos reservados',msg:'¡Hola! Quiero un estimado gratis.',pT:'Trabajos recientes',pS:'Trabajo real, resultados reales.',hT:'Cómo trabajamos',hS:'Fácil, rápido y sin estrés.',st:[['Solicita','Mándanos tu solicitud o llámanos. Toma 30 segundos.'],['Estimado gratis','Te contestamos el mismo día con un precio claro.'],['Bien hecho','Terminamos a tiempo y nos aseguramos de que te encante.']],aT:'Zonas de servicio',aS:'Con orgullo servimos a '+C+' y alrededores.',ar:[C,'Suburbios cercanos','Hasta 30 millas','Disponible esta semana'],zT:'Preguntas frecuentes',faq:[['¿El estimado es gratis?','Sí. Sin costo y sin compromiso.'],['¿Qué tan rápido empiezan?','La mayoría de los trabajos empiezan la misma semana.'],['¿Tienen garantía?','Sí. Si algo no queda bien, regresamos y lo arreglamos.'],['¿Hablan inglés?','Yes, we speak English.']]}
+};
+const n=NI[N]||NI.build,$=id=>document.getElementById(id);
+document.documentElement.style.setProperty('--c',n.col);
+document.title=B;
+const K='club_'+B;
+function setL(l){L=l;const g=G[l],x=n[l],xe=n.en;$('lb').textContent=l=='en'?'ES':'EN';
+$('bar').innerHTML=g.bar+(W?' · <a href="https://wa.me/'+W+'?text='+encodeURIComponent((l=='en'?'I want to activate the website for ':'Quiero activar la página de ')+B)+'" style="text-decoration:underline;color:#fde047">'+g.bw+'</a>':'');
+$('logo').innerHTML=n.i+' '+B.replace(/(\S+)$/,'<span>$1</span>');
+$('himg').src=IMG||U+n.img+'?w=1600&q=70';
+$('htag').textContent=x.tag;$('h1').textContent=x.h;$('hp').textContent=x.p;$('b1').textContent=g.b1;$('b2').textContent='📞 '+g.b2;$('b3').textContent=g.b3;
+$('trust').innerHTML=g.trust.map(t=>'<span>'+t+'</span>').join('');
+['sT','sS','wT','wS','qT','qS','qb','cT','cS','rT','rb','ab','an','mT','mb','fT','fb','vT','vS','gb'].forEach(k=>$(k).textContent=g[k]);
+['qn','qp','qm','rn','rp'].forEach(k=>$(k).placeholder=g[k]);
+$('svc').innerHTML=x.s.map(s=>'<div class="card"><div class="i">'+s[0]+'</div><h3>'+s[1]+'</h3><p>'+s[2]+'</p></div>').join('');
+$('why').innerHTML=g.why.map(s=>'<div class="card"><div class="i">'+s[0]+'</div><h3>'+s[1]+'</h3><p>'+s[2]+'</p></div>').join('');
+$('qs').innerHTML='<option>'+x.svc+'</option>'+x.s.map(s=>'<option>'+s[1]+'</option>').join('');
+$('mS').textContent=x.rem;$('fS').textContent=x.ref;
+$('revs').innerHTML=g.revs.map(r=>'<div class="rev"><div class="stars">★★★★★</div><p>"'+r[1]+'"</p><b>'+r[0]+'</b></div>').join('');
+$('ft').textContent=g.ft;
+['pT','pS','pl','pd','pb'].forEach(k=>$(k).textContent=g[k]);
+$('gal').innerHTML=(IMG?[IMG]:[]).concat(n.gal.map(i=>U+i+'?w=600&h=450&fit=crop&q=70')).slice(0,6).map(u=>'<img alt="" src="'+u+'" onerror="this.remove()">').join('');show();}
+const wa=t=>'https://wa.me/1'+T.slice(-10)+'?text='+encodeURIComponent(t);
+$('b2').href=$('fc').href='tel:+1'+T.slice(-10);$('fw').href=wa(G.en.msg);$('gb').href='https://www.google.com/search?q='+encodeURIComponent(B+' '+C);
+function quote(){const t=(L=='en'?'Hi, I want a free estimate.':'Hola, quiero un estimado gratis.')+'\n'+$('qn').value+' · '+$('qp').value+'\n'+$('qs').value+'\n'+$('qm').value;open(wa(t))}
+function get(){try{return JSON.parse(localStorage.getItem(K))}catch(e){return null}}
+function put(v){try{localStorage.setItem(K,JSON.stringify(v))}catch(e){}window._m=v}
+function reg(){if(!$('rn').value)return;put({n:$('rn').value,p:$('rp').value,s:1});show()}
+function addS(){const m=get()||window._m;if(!m)return;const max=N=='food'?10:N=='lawn'?6:5;m.s=m.s>=max?0:m.s+1;put(m);show()}
+function show(){const m=get()||window._m;if(!m){$('reg').classList.remove('hide');$('me').classList.add('hide');return}
+$('reg').classList.add('hide');$('me').classList.remove('hide');const max=N=='food'?10:N=='lawn'?6:5;
+$('hi').textContent=G[L].hi+m.n+'!';$('stp').innerHTML=Array.from({length:max},(_,i)=>'<div class="st '+(i<m.s?'on':'')+'">'+(i<m.s?n.i:(i==max-1?'🎁':''))+'</div>').join('');
+$('sl').textContent=n[L].stamp+' · '+m.s+'/'+max}
+function rem(){const d=new Date();n.en.months?d.setMonth(d.getMonth()+n.en.months):d.setDate(d.getDate()+7);
+const f=d.toISOString().slice(0,10).replace(/-/g,''),ics='BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nDTSTART;VALUE=DATE:'+f+'\nSUMMARY:'+B+' - '+n[L].rem+'\nDESCRIPTION:'+(location.href)+'\nEND:VEVENT\nEND:VCALENDAR';
+const a=document.createElement('a');a.href='data:text/calendar;charset=utf8,'+encodeURIComponent(ics);a.download='reminder.ics';a.click();$('mo').textContent=G[L].mo}
+function plan(){open(wa(G[L].pl+' - '+B))}
+function refer(){open('https://wa.me/?text='+encodeURIComponent(n[L].ref+' · '+B+': '+location.href))}
+setL(L);
+</script>
+</body>
+</html>

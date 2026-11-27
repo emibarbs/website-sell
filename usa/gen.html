@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Generador de demos</title>
+<style>*{box-sizing:border-box}body{font-family:system-ui,sans-serif;background:#0f172a;color:#fff;margin:0;padding:18px;max-width:520px;margin:auto}
+h1{font-size:22px}label{font-size:13px;color:#94a3b8;display:block;margin-top:10px}
+input,select,textarea{width:100%;padding:13px;border-radius:10px;border:0;font-size:16px;margin-top:4px}
+button{width:100%;padding:15px;border:0;border-radius:12px;font-size:17px;font-weight:700;margin-top:12px;color:#fff}
+.g{background:#16a34a}.o{background:#e8590c}.b{background:#334155}#out{display:none;margin-top:16px}</style></head>
+<body>
+<h1>⚡ Generador de demos</h1>
+<label>Nombre del negocio</label><input id="b" placeholder="Juan's Roofing">
+<label>Teléfono del prospecto (EE.UU., 10 dígitos)</label><input id="t" type="tel" placeholder="713 555 1234">
+<label>Ciudad</label><input id="c" placeholder="Houston, TX">
+<label>Tipo de negocio</label><select id="n"><option value="build">Construcción / Techos / Remodelación</option><option value="clean">Limpieza</option><option value="lawn">Jardinería / Yardas</option><option value="food">Comida / Food truck</option><option value="detail">Lavado de autos</option></select>
+<label>Idioma del mensaje</label><select id="l"><option value="es">Español</option><option value="en">English</option></select>
+<label>Link de una foto de su trabajo (opcional)</label><input id="img" placeholder="https://...">
+<label>Tu WhatsApp (con lada, ej. 5215512345678)</label><input id="w" type="tel">
+<button class="o" onclick="go()">Crear demo</button>
+<div id="out">
+<label>Link de la demo</label><input id="link" readonly>
+<button class="b" onclick="open(link.value)">👀 Ver demo</button>
+<label>Mensaje</label><textarea id="msg" rows="7"></textarea>
+<button class="g" onclick="send()">💬 Mandar por WhatsApp</button>
+<button class="b" onclick="navigator.clipboard.writeText(msg.value)">📋 Copiar mensaje (Messenger)</button>
+</div>
+<script>
+const $=i=>document.getElementById(i);try{$('w').value=localStorage.getItem('w')||''}catch(e){}
+function go(){try{localStorage.setItem('w',$('w').value)}catch(e){}
+const base=location.href.replace(/gen\.html.*$/,'');const p=new URLSearchParams({n:$('n').value,b:$('b').value,t:$('t').value,c:$('c').value,w:$('w').value,l:$('l').value});
+if($('img').value)p.set('img',$('img').value);$('link').value=base+'?'+p.toString();
+const B=$('b').value,u=$('link').value;
+const kw={build:['techos','roofing'],clean:['limpieza de casas','house cleaning'],lawn:['jardinería','lawn care'],food:['comida','food truck'],detail:['lavado de autos','mobile detailing']}[$('n').value],ci=$('c').value.split(',')[0];
+$('msg').value=$('l').value=='es'
+?`Busqué "${kw[0]} en ${ci}" en Google y ${B} no sale. Salen 3 de tu competencia, y esos clientes se los están llevando ellos.\n\nYa te hice tu página para arreglarlo. Además hace que tus clientes regresen: se registran, juntan sellos y les llega recordatorio para volver a contratarte. Está lista y con tu nombre:\n${u}\n\n¿Te la dejo prendida hoy?`
+:`Searched "${kw[1]} ${ci}" on Google and ${B} doesn't show up. Your competitors do, and they're getting those calls.\n\nI already built your website to fix that. It also brings your customers back: VIP rewards, reminders to rebook and referrals. It's ready with your name on it:\n${u}\n\nWant me to turn it on today?`;
+$('out').style.display='block';$('out').scrollIntoView()}
+function send(){const t=$('t').value.replace(/\D/g,'').slice(-10);open('https://wa.me/1'+t+'?text='+encodeURIComponent($('msg').value))}
+</script></body></html>
