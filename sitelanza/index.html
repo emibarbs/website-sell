@@ -269,6 +269,9 @@ body.in-app #app{display:block}
 .ph:hover .phf{transform:translateY(-6px)}
 .phf img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:26px;display:block}
 @media(max-width:720px){.phones{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin:0 -20px;padding:0 20px 8px}.ph{flex:0 0 62%;scroll-snap-align:center}}
+.pay{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:6px}
+.pm{display:inline-flex;align-items:center;height:40px;padding:0 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:600;font-size:15px}
+.pm img{height:22px;width:auto;display:block}
 </style>
 </head>
 <body>
@@ -304,7 +307,7 @@ body.in-app #app{display:block}
  <div class="sh"><span class="k">Services</span><h2>What we build</h2></div>
  <div class="rows">
   <div class="r2"><h3>Business website</h3><p>Get more calls, bookings and quotes.</p></div>
-  <div class="r2"><h3>Online store</h3><p>Sell online with Stripe, Apple Pay and PayPal.</p></div>
+  <div class="r2"><h3>Online store</h3><p>Sell online with Stripe, Apple Pay and PayPal.</p><div class="pay" aria-label="Accepted payment methods on the stores we build"><span class="mut">Checkout ready for</span><span class="pm"><img src="/work/pay-stripe.svg" alt="Stripe" onerror="this.replaceWith(document.createTextNode('Stripe'))"></span><span class="pm"><img src="/work/pay-applepay.svg" alt="Apple Pay" onerror="this.replaceWith(document.createTextNode('Apple Pay'))"></span><span class="pm"><img src="/work/pay-googlepay.svg" alt="Google Pay" onerror="this.replaceWith(document.createTextNode('Google Pay'))"></span><span class="pm"><img src="/work/pay-paypal.svg" alt="PayPal" onerror="this.replaceWith(document.createTextNode('PayPal'))"></span><span class="pm"><img src="/work/pay-visa.svg" alt="Visa" onerror="this.replaceWith(document.createTextNode('Visa'))"></span><span class="pm"><img src="/work/pay-mastercard.svg" alt="Mastercard" onerror="this.replaceWith(document.createTextNode('Mastercard'))"></span></div></div>
   <div class="r2"><h3>Domain and hosting</h3><p>Your .com connected. Hosting optional.</p></div>
  </div>
 </div></section>
