@@ -183,8 +183,10 @@ body.in-app #app{display:block}
 .gbtn:hover{border-color:var(--tx)}
 .or{display:flex;align-items:center;gap:12px;color:var(--mut);font-size:14px;margin:20px 0 0}.or:before,.or:after{content:"";flex:1;height:1px;background:var(--line)}
 .hp{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0!important}
-.chat>button.cfab{width:60px;height:60px;padding:0;border-radius:50%;display:grid;place-items:center;background:var(--pri);color:#fff;box-shadow:0 10px 28px -8px var(--pri)}
-.chat>button.cfab:hover{transform:scale(1.05)}.chat>button.cfab{transition:transform .2s}
+.chat>button.cfab{display:inline-flex;align-items:center;gap:9px;height:52px;padding:0 20px 0 16px;border-radius:16px;background:var(--btn);color:var(--btntx);font:500 16px "Schibsted Grotesk",sans-serif;box-shadow:0 6px 20px -8px #0005;transition:transform .2s}
+.chat>button.cfab svg{width:22px;height:22px}
+.chat>button.cfab:hover{transform:translateY(-2px)}
+@media(max-width:720px){.chat>button.cfab span{display:none}.chat>button.cfab{width:52px;padding:0;justify-content:center}}
 .cw{bottom:72px}
 
 :root{--bg:#f2f1ed;--bg2:#e8e6e0;--card:#ffffff;--line:#d9d6ce}
@@ -228,7 +230,6 @@ body.in-app #app{display:block}
 <main id="site">
 <header class="hero"><div class="wrap hg">
  <div class="hl">
-  <p class="kick">Web design studio · Serving the U.S.</p>
   <h1>Websites that make small businesses look big.</h1>
   <p class="lede">Custom websites and online stores, designed from scratch. One payment, a free .com, and the code is yours.</p>
   <div class="cta"><button class="btn" data-start>Start a project</button><a class="btn g" href="#work">See the work</a></div>
@@ -294,7 +295,7 @@ body.in-app #app{display:block}
 
 <div class="ov" id="ov"><div class="modal" id="modal"></div></div>
 <div class="chat"><div class="cw" id="cw"><header>Chat with us<button aria-label="Close chat" onclick="cw.classList.remove('on')">&times;</button></header><div class="msgs" id="msgs"></div><form id="cf"><input id="chp" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true"><input id="ci" maxlength="800" placeholder="Type a message" autocomplete="off"><button class="btn sm">Send</button></form></div>
-<button class="cfab" aria-label="Chat with us" title="Chat with us" onclick="toggleChat()"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.9-.9L3 20.5l1.5-4.6A8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z"/></svg></button></div>
+<button class="cfab" aria-label="Chat with us" title="Chat with us" onclick="toggleChat()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.9-.9L3 20.5l1.5-4.6A8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z"/></svg><span>Message us</span></button></div>
 <div class="toast" id="toast"></div>
 
 <script>
