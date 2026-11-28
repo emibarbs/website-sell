@@ -11,7 +11,7 @@
 <link rel="alternate" hreflang="en-us" href="https://sitelanza.com/">
 <link rel="alternate" hreflang="x-default" href="https://sitelanza.com/">
 <meta name="geo.region" content="US">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#f2f1ed">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sitelanza">
 <meta property="og:locale" content="en_US">
@@ -186,6 +186,31 @@ body.in-app #app{display:block}
 .chat>button.cfab{width:60px;height:60px;padding:0;border-radius:50%;display:grid;place-items:center;background:var(--pri);color:#fff;box-shadow:0 10px 28px -8px var(--pri)}
 .chat>button.cfab:hover{transform:scale(1.05)}.chat>button.cfab{transition:transform .2s}
 .cw{bottom:72px}
+
+:root{--bg:#f2f1ed;--bg2:#e8e6e0;--card:#ffffff;--line:#d9d6ce}
+.hero{padding:clamp(48px,7vw,96px) 0 clamp(56px,7vw,96px);overflow:hidden}
+.hg{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(32px,5vw,72px);align-items:center}
+.kick{font-size:15px;color:var(--mut);margin-bottom:22px;display:flex;align-items:center;gap:10px}
+.kick:before{content:"";width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px #22c55e33}
+.hero h1{font-size:clamp(44px,5.6vw,84px);max-width:none}
+.lede{font-size:clamp(18px,1.5vw,21px);color:var(--mut);max-width:500px;margin:24px 0 32px}
+.hero .cta{justify-content:flex-start}
+.facts{list-style:none;display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:40px;padding-top:24px;border-top:1px solid var(--line);font-size:15px;color:var(--mut)}
+.facts b{color:var(--tx);font-weight:600;font-size:18px;margin-right:4px}
+.stack{position:relative;aspect-ratio:1/0.92}
+.win{position:absolute;width:78%;border-radius:12px;overflow:hidden;background:var(--card);box-shadow:0 30px 60px -24px #0007,0 0 0 1px #0000000f;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.win .bar{height:30px;display:flex;align-items:center;gap:6px;padding:0 12px;background:var(--card);border-bottom:1px solid var(--line)}
+.win .bar i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.win .bar span{margin-left:10px;font-size:12px;color:var(--mut);background:var(--bg);padding:2px 10px;border-radius:6px}
+.win img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top}
+.w0{top:0;right:0;transform:rotate(3deg)}
+.w1{top:16%;left:6%;transform:rotate(-4deg)}
+.w2{bottom:0;right:8%;transform:rotate(1deg);z-index:2}
+.stack:hover .w0{transform:rotate(5deg) translate(14px,-10px)}
+.stack:hover .w1{transform:rotate(-6deg) translate(-14px,0)}
+.stack:hover .w2{transform:rotate(0) translateY(10px)}
+@media(max-width:960px){.hg{grid-template-columns:1fr}.stack{max-width:620px;width:100%;margin:8px auto 0}}
+[data-theme=dark]{--bg:#0e0e0e;--bg2:#171717;--card:#1a1a1a;--line:#2a2a2a}
 </style>
 </head>
 <body>
@@ -201,12 +226,15 @@ body.in-app #app{display:block}
 </div></nav>
 
 <main id="site">
-<header class="hero"><div class="wrap">
- <h1>Websites for small businesses that want to look the part.</h1>
- <div class="sub">
-  <p>We design and build custom websites and online stores for businesses across the U.S. One payment, a free .com, and the code is yours.</p>
+<header class="hero"><div class="wrap hg">
+ <div class="hl">
+  <p class="kick">Web design studio · Serving the U.S.</p>
+  <h1>Websites that make small businesses look big.</h1>
+  <p class="lede">Custom websites and online stores, designed from scratch. One payment, a free .com, and the code is yours.</p>
   <div class="cta"><button class="btn" data-start>Start a project</button><a class="btn g" href="#work">See the work</a></div>
+  <ul class="facts"><li><b>1</b> payment, no contracts</li><li><b>100%</b> code ownership</li><li><b>Free</b> .com, first year</li></ul>
  </div>
+ <div class="stack" id="stack" aria-label="Websites designed by Sitelanza"></div>
 </div></header>
 
 <section id="work" style="padding-top:24px"><div class="wrap">
@@ -292,6 +320,7 @@ $('theme').onclick=()=>setTheme(document.documentElement.dataset.theme=='dark'?'
 /* work (real screenshots of live sites) */
 const W=[['Vivlings','E-commerce','https://vivlings.com','vivlings'],['Vanilla by Allier','Online store','https://vanillabyallier.com','vanilla'],['Lacrilú','Custom studio','https://lacrilu.netlify.app','lacrilu'],['VAELTO','Tech pre-orders','https://vaelto.netlify.app','vaelto']];
 const IMG=k=>'/work/'+k+'.jpg';
+$('stack').innerHTML=[W[2],W[1],W[0]].map((w,i)=>`<a class="win w${i}" href="${w[2]}" target="_blank" rel="noopener"><div class="bar"><i></i><i></i><i></i><span>${w[2].replace('https://','')}</span></div><img alt="${esc(w[0])} website by Sitelanza" src="${IMG(w[3])}"></a>`).join('');
 $('workGrid').innerHTML=W.filter(w=>w[2]).map(w=>`<a class="shot" href="${w[2]}" target="_blank" rel="noopener"><div class="im">${w[2].replace('https://','')}<img loading="lazy" alt="${esc(w[0])} website designed by Sitelanza" src="${IMG(w[3])}" onerror="this.remove()"></div><div class="meta"><div><b>${esc(w[0])}</b> <small>${esc(w[1])}</small></div><span class="ul">Visit site</span></div></a>`).join('');
 
 /* auth */
