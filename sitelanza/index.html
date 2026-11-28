@@ -182,6 +182,10 @@ body.in-app #app{display:block}
 .gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:22px;padding:13px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--tx);font:500 16px "Schibsted Grotesk",sans-serif;transition:border-color .2s}
 .gbtn:hover{border-color:var(--tx)}
 .or{display:flex;align-items:center;gap:12px;color:var(--mut);font-size:14px;margin:20px 0 0}.or:before,.or:after{content:"";flex:1;height:1px;background:var(--line)}
+.hp{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0!important}
+.chat>button.cfab{width:60px;height:60px;padding:0;border-radius:50%;display:grid;place-items:center;background:var(--pri);color:#fff;box-shadow:0 10px 28px -8px var(--pri)}
+.chat>button.cfab:hover{transform:scale(1.05)}.chat>button.cfab{transition:transform .2s}
+.cw{bottom:72px}
 </style>
 </head>
 <body>
@@ -261,8 +265,8 @@ body.in-app #app{display:block}
 </div></footer>
 
 <div class="ov" id="ov"><div class="modal" id="modal"></div></div>
-<div class="chat"><div class="cw" id="cw"><header>Chat with us<button aria-label="Close chat" onclick="cw.classList.remove('on')">&times;</button></header><div class="msgs" id="msgs"></div><form id="cf"><input id="ci" placeholder="Type a message" autocomplete="off"><button class="btn sm">Send</button></form></div>
-<button onclick="toggleChat()">Chat</button></div>
+<div class="chat"><div class="cw" id="cw"><header>Chat with us<button aria-label="Close chat" onclick="cw.classList.remove('on')">&times;</button></header><div class="msgs" id="msgs"></div><form id="cf"><input id="chp" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true"><input id="ci" maxlength="800" placeholder="Type a message" autocomplete="off"><button class="btn sm">Send</button></form></div>
+<button class="cfab" aria-label="Chat with us" title="Chat with us" onclick="toggleChat()"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.9-.9L3 20.5l1.5-4.6A8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z"/></svg></button></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -297,11 +301,11 @@ $('ov').onclick=e=>{if(e.target.id=='ov')closeM()};
 function authForm(mode='register',next){
  openM(`<h3>${mode=='login'?'Welcome back':'Create your free account'}</h3><p class="mut">${mode=='login'?'Sign in to continue with your project.':'See pricing, send your brief and book a call.'}</p>
  <div class="sw"><button class="${mode=='register'?'on':''}" id="tR">Create account</button><button class="${mode=='login'?'on':''}" id="tL">Sign in</button></div>
- <a class="gbtn" href="/auth/google?open=start"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.7-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 7.9-2.9l-3.9-3c-1.1.7-2.4 1.2-4 1.2-3.1 0-5.7-2.1-6.6-4.9H1.4v3.1C3.4 21.4 7.4 24 12 24z"/><path fill="#FBBC05" d="M5.4 14.4c-.2-.7-.4-1.5-.4-2.4s.1-1.6.4-2.4V6.5H1.4C.5 8.2 0 10 0 12s.5 3.8 1.4 5.5l4-3.1z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4C17.9 1.2 15.2 0 12 0 7.4 0 3.4 2.6 1.4 6.5l4 3.1c.9-2.8 3.5-4.8 6.6-4.8z"/></svg>Continue with Google</a><div class="or"><span>or with email</span></div><form id="af">${mode=='register'?'<label>Full name</label><input id="an" required autocomplete="name">':''}
+ <a class="gbtn" href="/auth/google?open=start"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.7-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 7.9-2.9l-3.9-3c-1.1.7-2.4 1.2-4 1.2-3.1 0-5.7-2.1-6.6-4.9H1.4v3.1C3.4 21.4 7.4 24 12 24z"/><path fill="#FBBC05" d="M5.4 14.4c-.2-.7-.4-1.5-.4-2.4s.1-1.6.4-2.4V6.5H1.4C.5 8.2 0 10 0 12s.5 3.8 1.4 5.5l4-3.1z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4C17.9 1.2 15.2 0 12 0 7.4 0 3.4 2.6 1.4 6.5l4 3.1c.9-2.8 3.5-4.8 6.6-4.8z"/></svg>Continue with Google</a><div class="or"><span>or with email</span></div><form id="af"><input id="ahp" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">${mode=='register'?'<label>Full name</label><input id="an" required autocomplete="name">':''}
  <label>Email</label><input id="ae" type="email" required autocomplete="email"><label>Password</label><input id="ap" type="password" required minlength="6" autocomplete="${mode=='login'?'current-password':'new-password'}">
  <div id="aa"></div><button class="btn p" style="width:100%;margin-top:18px" id="ab">${mode=='login'?'Sign in':'Create account'}</button></form>`);
  $('tR').onclick=()=>authForm('register',next);$('tL').onclick=()=>authForm('login',next);
- $('af').onsubmit=async e=>{e.preventDefault();const b=$('ab');b.disabled=true;
+ const opened=Date.now();$('af').onsubmit=async e=>{e.preventDefault();if($('ahp').value)return;if(Date.now()-opened<1200){$('aa').innerHTML='<div class="alert e">Please try again.</div>';return}const b=$('ab');b.disabled=true;
   try{const p={email:$('ae').value.trim(),password:$('ap').value};if(mode=='register')p.name=$('an').value.trim();
    await api(mode=='login'?'/api/auth/login':'/api/auth/register',{method:'POST',body:JSON.stringify(p)});
    await boot();closeM();toast('Signed in as '+(S.user?.name||p.email));
@@ -397,8 +401,12 @@ window.go=go;
 /* chat */
 async function loadMsgs(){try{const d=await api('/api/chat/messages?cid='+encodeURIComponent(S.cid));const m=d.messages||[];
  $('msgs').innerHTML=(m.length?m:[{from:'admin',message:'Hi! How can we help with your website or online store?'}]).map(x=>`<div class="m ${(x.sender||x.from||x.role)==='admin'?'':'me'}">${esc(x.message||x.text)}</div>`).join('');$('msgs').scrollTop=1e9}catch(e){$('msgs').innerHTML='<div class="m">Hi! How can we help with your website or online store?</div>'}}
-window.toggleChat=()=>{const on=$('cw').classList.toggle('on');clearInterval(S.chatT);if(on){loadMsgs();S.chatT=setInterval(loadMsgs,5000);$('ci').focus()}};
-$('cf').onsubmit=async e=>{e.preventDefault();const v=$('ci').value.trim();if(!v)return;$('ci').value='';try{await api('/api/chat/send',{method:'POST',body:JSON.stringify({cid:S.cid,name:S.user?.name||'Visitor',email:S.user?.email||'',message:v})})}catch(e){toast(e.message)}loadMsgs()};
+window.toggleChat=()=>{const on=$('cw').classList.toggle('on');if(on)SPAM.open=Date.now();clearInterval(S.chatT);if(on){loadMsgs();S.chatT=setInterval(loadMsgs,5000);$('ci').focus()}};
+const SPAM={t:[],open:0};
+function spamCheck(v){const now=Date.now();if($('chp').value)return 'blocked';if(now-SPAM.open<1500)return 'Please wait a moment before sending.';
+ SPAM.t=SPAM.t.filter(x=>now-x<60000);if(SPAM.t.length&&now-SPAM.t[SPAM.t.length-1]<3000)return 'You are sending messages too fast.';if(SPAM.t.length>=5)return 'Too many messages. Please wait a minute or email us.';
+ if((v.match(/https?:\/\/|www\./gi)||[]).length>(S.user?3:1))return 'Links are limited in chat. Please email us instead.';if(/(.)\1{12,}/.test(v))return 'Message looks like spam.';SPAM.t.push(now);return ''}
+$('cf').onsubmit=async e=>{e.preventDefault();const v=$('ci').value.trim();if(!v)return;const sp=spamCheck(v);if(sp){if(sp!=='blocked')toast(sp);return}$('ci').value='';try{await api('/api/chat/send',{method:'POST',body:JSON.stringify({cid:S.cid,name:S.user?.name||'Visitor',email:S.user?.email||'',message:v})})}catch(e){toast(e.message)}loadMsgs()};
 
 /* stripe return */
 function ret(){const p=new URLSearchParams(location.search),st=p.get('checkout'),o=p.get('order');
