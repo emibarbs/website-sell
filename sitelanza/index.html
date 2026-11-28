@@ -309,11 +309,6 @@ body.in-app #app{display:block}
  </div>
 </div></section>
 
-<section id="phones"><div class="wrap">
- <div class="sh"><span class="k">Mobile first</span><h2>Most of your customers are on their phone.</h2></div>
- <div class="phones" id="phonesRow"></div>
-</div></section>
-
 <section id="process"><div class="wrap">
  <div class="sh"><span class="k">Process</span><h2>How it works</h2></div>
  <div class="steps">
@@ -401,7 +396,7 @@ $('theme').onclick=()=>setTheme(document.documentElement.dataset.theme=='dark'?'
 
 /* work (real screenshots of live sites) */
 const W=[['Vivlings','E-commerce','https://vivlings.com','vivlings'],['Vanilla by Allier','Online store','https://vanillabyallier.com','vanilla'],['Lacrilú','Custom studio','https://lacrilu.netlify.app','lacrilu'],['VAELTO','Tech pre-orders','https://vaelto.netlify.app','vaelto']];const WG=[W[3],W[2],W[0],W[1]];
-const IMG=k=>'/work/'+k+'.jpg';const LOGO=k=>'/work/logo-'+k+'.png';const MIMG=k=>'/work/m-'+k+'.jpg';
+const IMG=k=>'/work/'+k+'.jpg';const LOGO=k=>'/work/logo-'+k+'.png';
 const LB={"vivlings": "#d8bf95", "vanilla": "#fbf8f5", "lacrilu": "#fff9f7", "vaelto": "#08090a"};const T={vivlings:'Online store',vanilla:'Bakery website',lacrilu:'Custom invitations studio',vaelto:'Tech product pre-orders'};
 let SC=0,SCT=null;
 $('sci').innerHTML=W.map((w,i)=>`<img src="${IMG(w[3])}" alt="${esc(w[0])} website designed by Sitelanza" class="${i?'':'on'}" loading="${i?'lazy':'eager'}">`).join('');
@@ -409,7 +404,6 @@ $('logos').innerHTML=W.map((w,i)=>`<button role="tab" class="lg${i?'':' on'}" ar
 function showSC(i,user){SC=i;const w=W[i];document.querySelectorAll('#sci img').forEach((im,j)=>im.classList.toggle('on',j===i));document.querySelectorAll('.lg').forEach((b,j)=>{b.classList.toggle('on',j===i);b.setAttribute('aria-selected',j===i)});
  $('scu').textContent=w[2].replace('https://','');$('scw').href=$('scl').href=w[2];$('scc').innerHTML=`<b>${esc(w[0])}</b> · ${T[w[3]]}`;if(user){clearInterval(SCT);SCT=null}}
 document.querySelectorAll('.lg').forEach((b,i)=>b.onclick=()=>showSC(i,1));
-$('phonesRow').innerHTML=W.map(w=>`<a class="ph" href="${w[2]}" target="_blank" rel="noopener"><div class="phf"><img loading="lazy" src="${MIMG(w[3])}" alt="${esc(w[0])} on mobile"></div><span>${esc(w[0])}</span></a>`).join('');showSC(0);
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)SCT=setInterval(()=>showSC((SC+1)%W.length),4500);
 
 /* auth */
