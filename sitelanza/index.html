@@ -248,6 +248,27 @@ body.in-app #app{display:block}
 .tags a{padding:12px 20px;border:1px solid var(--line);border-radius:999px;font-size:17px;background:var(--bg);transition:border-color .2s}
 .tags a:hover{border-color:var(--tx)}
 @media(max-width:720px){.r2{grid-template-columns:1fr;gap:6px}}
+.sc{display:flex;flex-direction:column;gap:16px}
+.win1{display:block;border-radius:14px;overflow:hidden;background:var(--card);box-shadow:0 30px 70px -28px #0006,0 0 0 1px #0000000f}
+.win1 .bar{height:34px;display:flex;align-items:center;gap:6px;padding:0 14px;border-bottom:1px solid var(--line)}
+.win1 .bar i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.win1 .bar span{margin-left:12px;font-size:13px;color:var(--mut);background:var(--bg);padding:3px 12px;border-radius:6px}
+.scimg{position:relative;aspect-ratio:4/3}
+.scimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .6s}
+.scimg img.on{opacity:1}
+.sccap{display:flex;justify-content:space-between;gap:12px;font-size:15px;color:var(--mut)}.sccap b{color:var(--tx);font-weight:600}
+.logos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.lg{height:64px;border-radius:12px;border:2px solid transparent;background:var(--card);cursor:pointer;padding:0;overflow:hidden;display:grid;place-items:center;opacity:.6;filter:saturate(.6);transition:opacity .2s,border-color .2s,transform .2s;box-shadow:0 0 0 1px var(--line)}
+.lg img{max-width:78%;max-height:62%;object-fit:contain}
+.lg:hover{opacity:.85;transform:translateY(-2px)}
+.lg.on{opacity:1;filter:none;border-color:var(--tx);box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--tx)}
+@media(max-width:480px){.lg{height:48px}}
+.phones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,3vw,40px)}
+.ph{display:flex;flex-direction:column;align-items:center;gap:14px;font-size:15px;color:var(--mut)}
+.phf{width:100%;max-width:250px;aspect-ratio:390/844;border-radius:34px;padding:9px;background:#111;box-shadow:0 30px 60px -28px #0008;transition:transform .3s}
+.ph:hover .phf{transform:translateY(-6px)}
+.phf img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:26px;display:block}
+@media(max-width:720px){.phones{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin:0 -20px;padding:0 20px 8px}.ph{flex:0 0 62%;scroll-snap-align:center}}
 </style>
 </head>
 <body>
@@ -270,7 +291,11 @@ body.in-app #app{display:block}
   <div class="cta"><button class="btn" data-start>Start a project</button><a class="btn g" href="#work">See the work</a></div>
   <ul class="facts"><li><b>1 payment</b><span>No monthly contracts</span></li><li><b>100%</b><span>Code ownership</span></li><li><b>Free .com</b><span>1st year, with your site</span></li></ul>
  </div>
- <div class="hw" id="work"><div class="stack" id="stack" aria-label="Websites designed by Sitelanza"></div><div class="wl" id="wl"></div></div>
+ <div class="sc" id="work">
+  <a class="win1" id="scw" target="_blank" rel="noopener"><div class="bar"><i></i><i></i><i></i><span id="scu"></span></div><div class="scimg" id="sci"></div></a>
+  <div class="sccap"><span id="scc"></span><a class="ul" id="scl" target="_blank" rel="noopener">Visit site</a></div>
+  <div class="logos" id="logos" role="tablist" aria-label="Choose an example"></div>
+ </div>
 </div></header>
 
 
@@ -282,6 +307,11 @@ body.in-app #app{display:block}
   <div class="r2"><h3>Online store</h3><p>Sell online with Stripe, Apple Pay and PayPal.</p></div>
   <div class="r2"><h3>Domain and hosting</h3><p>Your .com connected. Hosting optional.</p></div>
  </div>
+</div></section>
+
+<section id="phones"><div class="wrap">
+ <div class="sh"><span class="k">Mobile first</span><h2>Most of your customers are on their phone.</h2></div>
+ <div class="phones" id="phonesRow"></div>
 </div></section>
 
 <section id="process"><div class="wrap">
@@ -371,9 +401,16 @@ $('theme').onclick=()=>setTheme(document.documentElement.dataset.theme=='dark'?'
 
 /* work (real screenshots of live sites) */
 const W=[['Vivlings','E-commerce','https://vivlings.com','vivlings'],['Vanilla by Allier','Online store','https://vanillabyallier.com','vanilla'],['Lacrilú','Custom studio','https://lacrilu.netlify.app','lacrilu'],['VAELTO','Tech pre-orders','https://vaelto.netlify.app','vaelto']];const WG=[W[3],W[2],W[0],W[1]];
-const IMG=k=>'/work/'+k+'.jpg';
-$('stack').innerHTML=[W[3],W[2],W[1],W[0]].map((w,i)=>`<a class="win w${i}" href="${w[2]}" target="_blank" rel="noopener"><div class="bar"><i></i><i></i><i></i><span>${w[2].replace('https://','')}</span></div><img alt="${esc(w[0])} website by Sitelanza" src="${IMG(w[3])}"></a>`).join('');
-$('wl').innerHTML='<span>Recent work</span>'+W.map(w=>`<a class="ul" href="${w[2]}" target="_blank" rel="noopener">${esc(w[0])}</a>`).join('');
+const IMG=k=>'/work/'+k+'.jpg';const LOGO=k=>'/work/logo-'+k+'.png';const MIMG=k=>'/work/m-'+k+'.jpg';
+const LB={"vivlings": "#d8bf95", "vanilla": "#fbf8f5", "lacrilu": "#fff9f7", "vaelto": "#08090a"};const T={vivlings:'Online store',vanilla:'Bakery website',lacrilu:'Custom invitations studio',vaelto:'Tech product pre-orders'};
+let SC=0,SCT=null;
+$('sci').innerHTML=W.map((w,i)=>`<img src="${IMG(w[3])}" alt="${esc(w[0])} website designed by Sitelanza" class="${i?'':'on'}" loading="${i?'lazy':'eager'}">`).join('');
+$('logos').innerHTML=W.map((w,i)=>`<button role="tab" class="lg${i?'':' on'}" aria-selected="${!i}" title="${esc(w[0])}" style="background:${LB[w[3]]}"><img src="${LOGO(w[3])}" alt="${esc(w[0])} logo"></button>`).join('');
+function showSC(i,user){SC=i;const w=W[i];document.querySelectorAll('#sci img').forEach((im,j)=>im.classList.toggle('on',j===i));document.querySelectorAll('.lg').forEach((b,j)=>{b.classList.toggle('on',j===i);b.setAttribute('aria-selected',j===i)});
+ $('scu').textContent=w[2].replace('https://','');$('scw').href=$('scl').href=w[2];$('scc').innerHTML=`<b>${esc(w[0])}</b> · ${T[w[3]]}`;if(user){clearInterval(SCT);SCT=null}}
+document.querySelectorAll('.lg').forEach((b,i)=>b.onclick=()=>showSC(i,1));
+$('phonesRow').innerHTML=W.map(w=>`<a class="ph" href="${w[2]}" target="_blank" rel="noopener"><div class="phf"><img loading="lazy" src="${MIMG(w[3])}" alt="${esc(w[0])} on mobile"></div><span>${esc(w[0])}</span></a>`).join('');showSC(0);
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)SCT=setInterval(()=>showSC((SC+1)%W.length),4500);
 
 /* auth */
 function openM(h){$('modal').innerHTML='<button class="x" aria-label="Close" onclick="closeM()">&times;</button>'+h;$('ov').classList.add('on')}
