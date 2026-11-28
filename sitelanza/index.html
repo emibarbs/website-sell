@@ -231,6 +231,17 @@ body.in-app #app{display:block}
 .wh{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-top:32px;border-top:1px solid var(--line);margin-bottom:32px}
 .wh h2{font-size:clamp(28px,3vw,40px)}
 @media(max-width:480px){.facts{gap:12px!important}.facts b{font-size:18px!important}.facts span{font-size:13px}}
+.hw{display:flex;flex-direction:column;gap:20px}
+.wl{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:15px;justify-content:center}.wl span{color:var(--mut)}
+.w0{top:0;left:0;transform:rotate(-5deg);width:62%}
+.w1{top:2%;right:0;left:auto;transform:rotate(4deg);width:66%}
+.w2{top:24%;left:4%;transform:rotate(-2deg);width:70%;z-index:2}
+.w3{bottom:0;right:4%;transform:rotate(2deg);width:74%;z-index:3}
+.stack:hover .w0{transform:rotate(-7deg) translate(-10px,-8px)}
+.stack:hover .w1{transform:rotate(6deg) translate(10px,-8px)}
+.stack:hover .w2{transform:rotate(-3deg) translateX(-10px)}
+.stack:hover .w3{transform:rotate(1deg) translateY(8px)}
+.stack{aspect-ratio:1/0.95}
 </style>
 </head>
 <body>
@@ -253,13 +264,10 @@ body.in-app #app{display:block}
   <div class="cta"><button class="btn" data-start>Start a project</button><a class="btn g" href="#work">See the work</a></div>
   <ul class="facts"><li><b>1 payment</b><span>No monthly contracts</span></li><li><b>100%</b><span>Code ownership</span></li><li><b>Free .com</b><span>For the first year</span></li></ul>
  </div>
- <div class="stack" id="stack" aria-label="Websites designed by Sitelanza"></div>
+ <div class="hw" id="work"><div class="stack" id="stack" aria-label="Websites designed by Sitelanza"></div><div class="wl" id="wl"></div></div>
 </div></header>
 
-<section id="work" style="padding-top:32px"><div class="wrap">
- <div class="wh"><h2>Selected work</h2><span class="mut">Live sites for real businesses</span></div>
- <div class="work" id="workGrid"></div>
-</div></section>
+
 
 <section id="services" class="alt"><div class="wrap">
  <div class="sh"><span class="k">Services</span><h2>Two ways to get online. Both built from scratch.</h2></div>
@@ -377,8 +385,8 @@ $('theme').onclick=()=>setTheme(document.documentElement.dataset.theme=='dark'?'
 /* work (real screenshots of live sites) */
 const W=[['Vivlings','E-commerce','https://vivlings.com','vivlings'],['Vanilla by Allier','Online store','https://vanillabyallier.com','vanilla'],['Lacrilú','Custom studio','https://lacrilu.netlify.app','lacrilu'],['VAELTO','Tech pre-orders','https://vaelto.netlify.app','vaelto']];const WG=[W[3],W[2],W[0],W[1]];
 const IMG=k=>'/work/'+k+'.jpg';
-$('stack').innerHTML=[W[2],W[1],W[0]].map((w,i)=>`<a class="win w${i}" href="${w[2]}" target="_blank" rel="noopener"><div class="bar"><i></i><i></i><i></i><span>${w[2].replace('https://','')}</span></div><img alt="${esc(w[0])} website by Sitelanza" src="${IMG(w[3])}"></a>`).join('');
-$('workGrid').innerHTML=WG.map(w=>`<a class="shot" href="${w[2]}" target="_blank" rel="noopener"><div class="im">${w[2].replace('https://','')}<img loading="lazy" alt="${esc(w[0])} website designed by Sitelanza" src="${IMG(w[3])}" onerror="this.remove()"></div><div class="meta"><div><b>${esc(w[0])}</b> <small>${esc(w[1])}</small></div><span class="ul">Visit site</span></div></a>`).join('');
+$('stack').innerHTML=[W[3],W[2],W[1],W[0]].map((w,i)=>`<a class="win w${i}" href="${w[2]}" target="_blank" rel="noopener"><div class="bar"><i></i><i></i><i></i><span>${w[2].replace('https://','')}</span></div><img alt="${esc(w[0])} website by Sitelanza" src="${IMG(w[3])}"></a>`).join('');
+$('wl').innerHTML='<span>Recent work</span>'+W.map(w=>`<a class="ul" href="${w[2]}" target="_blank" rel="noopener">${esc(w[0])}</a>`).join('');
 
 /* auth */
 function openM(h){$('modal').innerHTML='<button class="x" aria-label="Close" onclick="closeM()">&times;</button>'+h;$('ov').classList.add('on')}
