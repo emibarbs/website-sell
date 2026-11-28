@@ -174,6 +174,11 @@ body.in-app #app{display:block}
 @media(max-width:960px){.layout,.faqg,.big,.sh{grid-template-columns:1fr}.sum{position:static}.steps{grid-template-columns:1fr 1fr}.r{grid-template-columns:1fr 1fr}.r ul{grid-column:1/-1}}
 @media(max-width:720px){.links{display:none;position:absolute;top:72px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line)}.links.on{display:flex}.links a{padding:16px 20px;border-top:1px solid var(--line)}.burger{display:block}.nr .btn{display:none}.work,.steps,.r,.row,.fg,.hero .sub{grid-template-columns:1fr}.hero .cta{justify-content:flex-start}.reel .frame{aspect-ratio:4/3}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.ib{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--tx);display:grid;place-items:center;cursor:pointer;transition:border-color .2s}
+.ib:hover{border-color:var(--tx)}.ib svg{width:19px;height:19px}
+.sib{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px 0 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--tx);font:500 15px "Schibsted Grotesk",sans-serif;cursor:pointer;transition:border-color .2s}
+.sib:hover{border-color:var(--tx)}.sib svg{width:19px;height:19px}
+@media(max-width:720px){.sib span{display:none}.sib{width:40px;padding:0;justify-content:center}}
 </style>
 </head>
 <body>
@@ -181,8 +186,8 @@ body.in-app #app{display:block}
  <a href="/" class="brand" aria-label="Sitelanza home"><img src="/favicon.png?v=3" alt="Sitelanza logo" width="30" height="30">Sitelanza</a>
  <div class="links" id="links"><a href="#work">Work</a><a href="#services">Services</a><a href="#process">Process</a><a href="#faq">FAQ</a></div>
  <div class="nr">
-  <button class="txtbtn" id="theme" aria-label="Switch color mode">Dark</button>
-  <button class="txtbtn" id="authBtn">Sign in</button>
+  <button class="ib" id="theme" aria-label="Switch color mode"></button>
+  <button class="sib" id="authBtn"></button>
   <button class="btn sm" data-start>Start a project</button>
   <button class="txtbtn burger" aria-label="Menu" onclick="links.classList.toggle('on')">Menu</button>
  </div>
@@ -272,13 +277,15 @@ async function api(url,opt={}){const r=await fetch(url,{credentials:'include',he
 function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',3500)}
 
 /* theme */
-function setTheme(t){document.documentElement.dataset.theme=t;$('theme').textContent=t=='dark'?'Light':'Dark';try{localStorage.setItem('sl_theme',t)}catch(e){}}
+const SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg>',MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>',USER='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>';
+function setTheme(t){document.documentElement.dataset.theme=t;$('theme').innerHTML=t=='dark'?SUN:MOON;$('theme').title=t=='dark'?'Light mode':'Dark mode';try{localStorage.setItem('sl_theme',t)}catch(e){}}
 let th=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';try{th=localStorage.getItem('sl_theme')||th}catch(e){}setTheme(th);
 $('theme').onclick=()=>setTheme(document.documentElement.dataset.theme=='dark'?'light':'dark');
 
 /* work (real screenshots of live sites) */
-const W=[['Vivlings','E-commerce','https://vivlings.com'],['Vanilla by Allier','Online store','https://vanillabyallier.com'],['Lacrilú','Custom studio','https://lacrilu.netlify.app'],['VAELTO','Tech pre-orders','https://vaelto.netlify.app'],['LUMINA','Solar brand',''],['Sitelanza Courses','EdTech platform','']];
-$('workGrid').innerHTML=W.filter(w=>w[2]).map(w=>`<a class="shot" href="${w[2]}" target="_blank" rel="noopener"><div class="im">${w[2].replace('https://','')}<img loading="lazy" alt="${esc(w[0])} website designed by Sitelanza" src="https://image.thum.io/get/width/1400/crop/1050/${w[2]}" onerror="this.remove()"></div><div class="meta"><div><b>${esc(w[0])}</b> <small>${esc(w[1])}</small></div><span class="ul">Visit site</span></div></a>`).join('');
+const W=[['Vivlings','E-commerce','https://vivlings.com','vivlings'],['Vanilla by Allier','Online store','https://vanillabyallier.com','vanilla'],['Lacrilú','Custom studio','https://lacrilu.netlify.app','lacrilu'],['VAELTO','Tech pre-orders','https://vaelto.netlify.app','vaelto']];
+const IMG=k=>'/work/'+k+'.jpg';
+$('workGrid').innerHTML=W.filter(w=>w[2]).map(w=>`<a class="shot" href="${w[2]}" target="_blank" rel="noopener"><div class="im">${w[2].replace('https://','')}<img loading="lazy" alt="${esc(w[0])} website designed by Sitelanza" src="${IMG(w[3])}" onerror="this.remove()"></div><div class="meta"><div><b>${esc(w[0])}</b> <small>${esc(w[1])}</small></div><span class="ul">Visit site</span></div></a>`).join('');
 
 /* auth */
 function openM(h){$('modal').innerHTML='<button class="x" aria-label="Close" onclick="closeM()">&times;</button>'+h;$('ov').classList.add('on')}
@@ -297,7 +304,7 @@ function authForm(mode='register',next){
    await boot();closeM();toast('Signed in as '+(S.user?.name||p.email));
    if(S.user?.role==='admin'&&!next){location.href='/admin.html';return}
    go('start')}catch(err){$('aa').innerHTML=`<div class="alert e">${esc(err.message)}</div>`;b.disabled=false}}}
-function renderNav(){const b=$('authBtn');if(S.user){b.textContent='My account';b.onclick=()=>go('start')}else{b.textContent='Sign in';b.onclick=()=>authForm('login')}}
+function renderNav(){const b=$('authBtn');if(S.user){b.innerHTML=USER+'<span>My account</span>';b.onclick=()=>go('start')}else{b.innerHTML=USER+'<span>Sign in</span>';b.onclick=()=>authForm('login')}}
 document.querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>S.user?go('start'):authForm('register',true));
 
 async function boot(){try{const d=await api('/api/bootstrap');if(d.packages?.length)S.packages=d.packages;S.user=d.user||null;S.orders=d.orders||[];S.briefs=d.briefs||[]}catch(e){}renderNav()}
