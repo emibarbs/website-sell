@@ -222,6 +222,15 @@ body.in-app #app{display:block}
 .dform{display:flex;gap:10px}.hdr{grid-column:1/-1;min-height:1px;font-size:16px}.hdr .btn{margin-left:10px}
 @media(max-width:960px){.ind{grid-template-columns:1fr 1fr}.dom{grid-template-columns:1fr}}
 @media(max-width:720px){.ind{grid-template-columns:1fr}.cr{grid-template-columns:1fr 1fr}.cr span:first-child{grid-column:1/-1;font-weight:600;color:var(--tx)}.ch span:first-child{display:none}}
+.facts{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px!important;margin-top:48px!important;padding-top:24px}
+.facts li{display:flex;flex-direction:column;gap:4px}
+.facts b{font-size:clamp(20px,1.8vw,24px)!important;margin:0!important;letter-spacing:-.02em;white-space:nowrap}
+.facts span{font-size:14px;color:var(--mut)}
+.hero h1{font-size:clamp(44px,5.2vw,78px)}
+.lede{margin:24px 0 32px}
+.wh{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-top:32px;border-top:1px solid var(--line);margin-bottom:32px}
+.wh h2{font-size:clamp(28px,3vw,40px)}
+@media(max-width:480px){.facts{gap:12px!important}.facts b{font-size:18px!important}.facts span{font-size:13px}}
 </style>
 </head>
 <body>
@@ -242,12 +251,13 @@ body.in-app #app{display:block}
   <h1>Websites that make small businesses look big.</h1>
   <p class="lede">Custom websites and online stores, designed from scratch. One payment, a free .com, and the code is yours.</p>
   <div class="cta"><button class="btn" data-start>Start a project</button><a class="btn g" href="#work">See the work</a></div>
-  <ul class="facts"><li><b>1</b> payment, no contracts</li><li><b>100%</b> code ownership</li><li><b>Free</b> .com, first year</li></ul>
+  <ul class="facts"><li><b>1 payment</b><span>No monthly contracts</span></li><li><b>100%</b><span>Code ownership</span></li><li><b>Free .com</b><span>For the first year</span></li></ul>
  </div>
  <div class="stack" id="stack" aria-label="Websites designed by Sitelanza"></div>
 </div></header>
 
-<section id="work" style="padding-top:24px"><div class="wrap">
+<section id="work" style="padding-top:32px"><div class="wrap">
+ <div class="wh"><h2>Selected work</h2><span class="mut">Live sites for real businesses</span></div>
  <div class="work" id="workGrid"></div>
 </div></section>
 
@@ -365,10 +375,10 @@ let th=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';try{th=
 $('theme').onclick=()=>setTheme(document.documentElement.dataset.theme=='dark'?'light':'dark');
 
 /* work (real screenshots of live sites) */
-const W=[['Vivlings','E-commerce','https://vivlings.com','vivlings'],['Vanilla by Allier','Online store','https://vanillabyallier.com','vanilla'],['Lacrilú','Custom studio','https://lacrilu.netlify.app','lacrilu'],['VAELTO','Tech pre-orders','https://vaelto.netlify.app','vaelto']];
+const W=[['Vivlings','E-commerce','https://vivlings.com','vivlings'],['Vanilla by Allier','Online store','https://vanillabyallier.com','vanilla'],['Lacrilú','Custom studio','https://lacrilu.netlify.app','lacrilu'],['VAELTO','Tech pre-orders','https://vaelto.netlify.app','vaelto']];const WG=[W[3],W[2],W[0],W[1]];
 const IMG=k=>'/work/'+k+'.jpg';
 $('stack').innerHTML=[W[2],W[1],W[0]].map((w,i)=>`<a class="win w${i}" href="${w[2]}" target="_blank" rel="noopener"><div class="bar"><i></i><i></i><i></i><span>${w[2].replace('https://','')}</span></div><img alt="${esc(w[0])} website by Sitelanza" src="${IMG(w[3])}"></a>`).join('');
-$('workGrid').innerHTML=W.filter(w=>w[2]).map(w=>`<a class="shot" href="${w[2]}" target="_blank" rel="noopener"><div class="im">${w[2].replace('https://','')}<img loading="lazy" alt="${esc(w[0])} website designed by Sitelanza" src="${IMG(w[3])}" onerror="this.remove()"></div><div class="meta"><div><b>${esc(w[0])}</b> <small>${esc(w[1])}</small></div><span class="ul">Visit site</span></div></a>`).join('');
+$('workGrid').innerHTML=WG.map(w=>`<a class="shot" href="${w[2]}" target="_blank" rel="noopener"><div class="im">${w[2].replace('https://','')}<img loading="lazy" alt="${esc(w[0])} website designed by Sitelanza" src="${IMG(w[3])}" onerror="this.remove()"></div><div class="meta"><div><b>${esc(w[0])}</b> <small>${esc(w[1])}</small></div><span class="ul">Visit site</span></div></a>`).join('');
 
 /* auth */
 function openM(h){$('modal').innerHTML='<button class="x" aria-label="Close" onclick="closeM()">&times;</button>'+h;$('ov').classList.add('on')}
