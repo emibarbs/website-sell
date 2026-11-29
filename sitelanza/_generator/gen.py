@@ -5,8 +5,8 @@ def w(path,s):
 E=html.escape
 # ---------- data ----------
 P={ # pricing
- 'es':dict(cur='MXN',sym='$',web='1,999',store='2,999',ship='349',maint='299',exp='599',per='/mes',pay='50% de anticipo no reembolsable y 50% a los 3 días, cuando ves el primer avance.'),
- 'en':dict(cur='USD',sym='$',web='200',store='250',ship='20',maint='25',exp='30',per='/mo',pay='Full payment upfront. Payments are non-refundable.')}
+ 'es':dict(cur='MXN',sym='$',web='1,999',store='2,999',ship='349',maint='299',exp='599',logo='199',per='/mes',pay='50% de anticipo no reembolsable y 50% a los 3 días, cuando ves el primer avance.'),
+ 'en':dict(cur='USD',sym='$',web='200',store='250',ship='20',maint='25',exp='30',logo='10',per='/mo',pay='Full payment upfront. Payments are non-refundable.')}
 R={ # routes
  'home':('/','/es/'),'work':('/work/','/es/trabajos/'),'web':('/website/','/es/pagina-web/'),'store':('/online-store/','/es/tienda-en-linea/'),
  'pricing':('/pricing/','/es/precios/'),'how':('/how-it-works/','/es/como-funciona/'),'call':('/book-a-call/','/es/agendar-llamada/'),
