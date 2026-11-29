@@ -52,10 +52,10 @@ def layout(l,key,title,desc,body,extra_head=''):
 <meta property="og:type" content="website"><meta property="og:site_name" content="Sitelanza"><meta property="og:locale" content="{t(l,'en_US','es_MX')}">
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{can}">
 <meta property="og:image" content="https://sitelanza.com/assets/og-cover.jpg"><meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#2763EA">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/favicon.ico?v=3"><link rel="icon" type="image/png" href="/favicon.png?v=3"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
 <script>(function(){{var t=null;try{{t=localStorage.getItem('sl_theme')}}catch(e){{}}if(!t){{try{{t=sessionStorage.getItem('sl_theme')}}catch(e){{}}}}if(!t){{var m=document.cookie.match(/sl_theme=(dark|light)/);if(m)t=m[1]}}if(!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';document.documentElement.dataset.theme=t||'light'}})()</script>
 {extra_head}
@@ -89,5 +89,5 @@ def head(l,crumbk,crumbt,h1,lede):
   return f'<header class="ph"><div class="wrap"><p class="crumb rv"><a href="{r("home",l)}">Sitelanza</a> / {crumbt}</p><h1 class="rv d1">{h1}</h1><p class="lede rv d2">{lede}</p></div></header>'
 def band(l,h,btn_k='start',btn=None):
   btn=btn or t(l,'Start your project','Empezar mi proyecto')
-  return f'<section style="padding-top:0"><div class="wrap"><div class="rv" style="background:var(--ink);color:#fff;border-radius:28px;padding:clamp(36px,6vw,80px);display:flex;flex-wrap:wrap;gap:28px;align-items:end;justify-content:space-between"><h2 style="font-size:clamp(34px,5vw,64px);max-width:760px">{h}</h2><div class="cta"><a class="btn" href="{r(btn_k,l)}" {"data-start" if btn_k=="start" else ""}>{btn}</a><a class="btn g" style="color:#fff;border-color:#ffffff55" href="{r("call",l)}">{t(l,"Book a call","Agendar llamada")}</a></div></div></div></section>'
+  return f'<section style="padding-top:0"><div class="wrap"><div class="rv" style="background:var(--ink);color:#fff;border-radius:28px;padding:clamp(36px,6vw,80px);display:flex;flex-wrap:wrap;gap:28px;align-items:end;justify-content:space-between"><h2 style="font-size:clamp(24px,2.6vw,36px);max-width:760px">{h}</h2><div class="cta"><a class="btn" href="{r(btn_k,l)}" {"data-start" if btn_k=="start" else ""}>{btn}</a><a class="btn g" style="color:#fff;border-color:#ffffff55" href="{r("call",l)}">{t(l,"Book a call","Agendar llamada")}</a></div></div></div></section>'
 json.dump({'P':P,'R':R,'IND':IND,'WORK':WORK},open(OUT+'/data.json','w'))
