@@ -57,6 +57,7 @@ def layout(l,key,title,desc,body,extra_head=''):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
+<script>(function(){{var t=null;try{{t=localStorage.getItem('sl_theme')}}catch(e){{}}if(!t){{try{{t=sessionStorage.getItem('sl_theme')}}catch(e){{}}}}if(!t){{var m=document.cookie.match(/sl_theme=(dark|light)/);if(m)t=m[1]}}if(!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';document.documentElement.dataset.theme=t||'light'}})()</script>
 {extra_head}
 </head>
 <body>

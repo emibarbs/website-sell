@@ -18,9 +18,9 @@ function toast(t){const e=$('#toast');if(!e)return;e.textContent=t;e.style.displ
 
 /* theme */
 const SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg>',MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>',USER='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>';
-function setTheme(t){document.documentElement.dataset.theme=t;const b=$('#theme');if(b)b.innerHTML=t==='dark'?SUN:MOON;try{localStorage.setItem('sl_theme',t)}catch(e){}}
-let th=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';try{th=localStorage.getItem('sl_theme')||th}catch(e){}setTheme(th);
-$('#theme')&&($('#theme').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
+function setTheme(t,save){document.documentElement.dataset.theme=t;const b=$('#theme');if(b)b.innerHTML=t==='dark'?SUN:MOON;if(save){try{localStorage.setItem('sl_theme',t)}catch(e){}try{sessionStorage.setItem('sl_theme',t)}catch(e){}try{document.cookie='sl_theme='+t+';path=/;max-age=31536000;SameSite=Lax'}catch(e){}}}
+setTheme(document.documentElement.dataset.theme||'light');
+$('#theme')&&($('#theme').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark',1));
 $('#burger')&&($('#burger').onclick=()=>$('#links').classList.toggle('on'));
 
 /* reveal on scroll */
