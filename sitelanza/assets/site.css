@@ -189,9 +189,10 @@ footer{background:var(--ink);color:#fff;padding:72px 0 40px}
 .stabs button:hover{color:var(--tx);border-color:var(--pri)}
 .stabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}.stabs button.on span{background:#fff;color:var(--blue)}
 .steps .stp{border:0;background:var(--card);box-shadow:0 30px 60px -40px #0a1a3f55}
-.steps .stp .vis{background:linear-gradient(150deg,#3473F5,#1E4FC4);color:var(--ink)}
+.steps .stp .vis{background:linear-gradient(150deg,#3473F5,#1E4FC4);color:#fff}
+.vis .vc{background:#fff;color:#0A1A3F;box-shadow:0 24px 40px -24px #0a1a3f88;--card:#fff;--line:#DCE3F5;--mut:#55627F;--bg:#fff;--tx:#0A1A3F;--pri:#2763EA}.vis .vc .mut,.vis .vc p{color:#55627F!important}.vis .vc .btn{background:#2763EA;border-color:#2763EA;color:#fff}.vis .vc .gbtn{background:#fff;color:#0A1A3F}
 .steps .stp .vis .pl{background:#fff}.steps .stp .vis .pl.on{background:var(--sun);color:var(--ink);border-color:var(--sun)}
-.steps .stp .vis>.mut,.steps .stp .vis p.mut{color:#DDE6FF!important}
+.steps .stp .vis p.mut{color:#DDE6FF}
 .steps .stp .vis b{color:inherit}
 .steps .num{font-size:15px}
 .wa{position:fixed;right:20px;bottom:86px;z-index:80;display:inline-flex;align-items:center;gap:9px;height:54px;padding:0 20px 0 16px;border-radius:16px;background:#25D366;color:#fff;font:600 16px "Instrument Sans",sans-serif;box-shadow:0 14px 30px -12px #25d366aa;transition:transform .2s}
@@ -201,7 +202,7 @@ footer{background:var(--ink);color:#fff;padding:72px 0 40px}
 
 @media(max-width:720px){
 .hero{padding:36px 0 40px}.hero h1{font-size:36px;line-height:1.05}.hero .lede{font-size:17px;margin:16px 0 22px}
-.hero .cta .btn{flex:1;padding:13px 14px}
+.hero .cta{flex-direction:column}.hero .cta .btn{width:100%;padding:14px 16px}
 .hg{gap:26px}.logos{gap:6px}.lg{height:46px}
 .facts{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:0}
 .fact,.fact+.fact{padding:14px 8px 0;border-left:1px solid #ffffff40}.fact:first-child{padding-left:0;border-left:0}
@@ -212,3 +213,4 @@ section{padding:56px 0}.sh{margin-bottom:28px}.ph{padding:40px 0 32px}
 .stp{padding:20px;border-radius:20px}.stp .vis{min-height:220px}
 .svl a{padding:22px 0}.plan{border-radius:22px}
 }
+@media(max-width:420px){.brand{font-size:17px;gap:8px;margin-right:0}.brand img{width:28px;height:28px}.nr{gap:6px}.ib,.sib,.lang{height:38px}.ib,.sib{width:38px}.lang{padding:0 10px;font-size:14px}}
