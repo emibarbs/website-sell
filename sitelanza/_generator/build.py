@@ -7,7 +7,8 @@ for l in ('en','es'):
          (r('how',l),t(l,'Up to 5 days','Hasta 5 días'),t(l,'Delivery, with progress updates','De entrega, con avances')),
          (r('how',l)+'#qr',t(l,'Free QR','QR de regalo'),t(l,'That opens your website','Que abre tu página'))]
   fh=''.join(f'<a class="fact rv d{i+2}" href="{h}"><b>{a}</b><span>{b}</span></a>' for i,(h,a,b) in enumerate(facts))
-  mq=''.join(f'<a href="/demos/{s}/{"es/" if l=="es" else ""}">{t(l,a,b)}</a>' for s,a,b,_,_ in IND)
+  mqi=[(r('web',l),t(l,'Websites','Páginas web')),(r('store',l),t(l,'Online stores','Tiendas en línea')),(r('web',l),t(l,'Business websites','Páginas para empresas')),(r('domains',l),t(l,'Domains (.com)','Dominios (.com)')),(r('pricing',l),'Logos'),(r('store',l),t(l,'Shipping setup','Envíos')),(r('store',l),t(l,'Card payments','Cobros con tarjeta'))]
+  mq=''.join(f'<a href="{h}">{n}</a>' for h,n in mqi)+f'<a class="mqb" href="{r("work",l)}">{t(l,"See portfolio","Ver portafolio")}</a>'
   svc=[('web',t(l,'Websites','Páginas web'),t(l,'A professional site that brings you calls, quotes and visits.','Una página profesional que te trae llamadas, cotizaciones y visitas.')),
        ('store',t(l,'Online stores','Tiendas en línea'),t(l,'Ecommerce with cart, payments, login and admin panel.','Ecommerce con carrito, pagos, login y panel de admin.')),
        ('domains',t(l,'Domains','Dominios'),t(l,'Check your .com and get a real annual quote.','Revisa tu .com y obtén la cotización anual real.')),
