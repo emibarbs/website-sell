@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en-US" data-theme="light">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Domain Prices | Sitelanza</title>
+<meta name="description" content="Check your domain and see real yearly prices.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://sitelanza.com/domains/">
+<link rel="alternate" hreflang="en-us" href="https://sitelanza.com/domains/">
+<link rel="alternate" hreflang="es-mx" href="https://sitelanza.com/es/dominios/">
+<link rel="alternate" hreflang="x-default" href="https://sitelanza.com/domains/">
+<meta name="alt-url" content="/es/dominios/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Sitelanza"><meta property="og:locale" content="en_US">
+<meta property="og:title" content="Domain Prices | Sitelanza"><meta property="og:description" content="Check your domain and see real yearly prices."><meta property="og:url" content="https://sitelanza.com/domains/">
+<meta property="og:image" content="https://sitelanza.com/assets/og-cover.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f2f1ed">
+<link rel="icon" href="/favicon.ico?v=3"><link rel="icon" type="image/png" href="/favicon.png?v=3"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+
+</head>
+<body>
+<nav class="top"><div class="wrap">
+ <a href="/" class="brand" aria-label="Sitelanza"><img src="/favicon.png?v=3" alt="Sitelanza logo" width="30" height="30">Sitelanza</a>
+ <div class="links" id="links"><a href="/work/">Work</a><a href="/website/">Websites</a><a href="/online-store/">Online stores</a><a href="/pricing/">Pricing</a><a href="/how-it-works/">How it works</a></div>
+ <div class="nr"><button class="ib" id="theme" aria-label="Switch color mode"></button><button class="sib" id="authBtn"></button><a class="btn sm" href="/start/" data-start>Start a project</a><button class="lang burger" id="burger" aria-label="Menu">Menu</button></div>
+</div></nav>
+<main>
+<header class="ph"><div class="wrap"><p class="crumb rv"><a href="/">Sitelanza</a> / Domains</p><h1 class="rv d1">Your web address, quoted with real prices.</h1><p class="lede rv d2">The domain is an extra annual cost, separate from your website. Check your name and see the current yearly price.</p></div></header>
+<section style="padding-top:0"><div class="wrap"><div class="card rv" style="padding:clamp(24px,4vw,44px)"><h3>Check a name</h3><form id="dq" style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap"><input id="dn" placeholder="yourbusiness" style="flex:1;min-width:200px" autocomplete="off"><select id="dt" style="width:auto"><option>.com</option><option>.mx</option><option>.com.mx</option><option>.net</option><option>.shop</option></select><button class="btn">Check</button></form><div id="dr" style="margin-top:16px"></div></div>
+<div class="sh" style="margin-top:56px"><span class="k">Yearly prices</span><div><h2 class="rv">Current prices per year.</h2><p class="rv d1">Updated live. Includes our setup fee.</p></div></div><div class="rows" id="dp"><div class="row"><b>…</b><p></p><span></span></div></div></div></section>
+<script>{const L="en",CUR=L==="es"?"MXN":"USD",TL=["com","mx","com.mx","net","shop"],MK=1.10;let FX=1,PR={};
+const f=n=>"$"+Math.ceil(n).toLocaleString(L==="es"?"es-MX":"en-US")+" "+CUR;
+(async()=>{try{if(CUR==="MXN"){const x=await fetch("https://open.er-api.com/v6/latest/USD").then(r=>r.json());FX=x.rates.MXN}
+const d=await fetch("https://api.porkbun.com/api/json/v3/pricing/get",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tlds:TL})}).then(r=>r.json());PR=d.pricing||{};
+document.getElementById("dp").innerHTML=TL.filter(k=>PR[k]).map(k=>`<div class="row"><b>.${k}</b><p>${L==="es"?"Renovación anual":"Yearly renewal"}</p><span class="p">${f(+PR[k].renewal*FX*MK)}</span></div>`).join("")}catch(e){document.getElementById("dp").innerHTML=`<div class="row"><b>${L==="es"?"Te lo cotizamos por correo o chat.":"We will quote it by email or chat."}</b></div>`}})();
+document.getElementById("dq").onsubmit=async e=>{e.preventDefault();const n=document.getElementById("dn").value.trim().toLowerCase().replace(/[^a-z0-9-]/g,"");const tl=document.getElementById("dt").value;if(!n)return;const box=document.getElementById("dr");box.textContent=L==="es"?"Revisando...":"Checking...";
+ let av=null;try{const d=await SL.api("/api/domain-check?name="+encodeURIComponent(n+tl));av=d.available}catch(err){}
+ const k=tl.slice(1),pr=PR[k]?f(+PR[k].renewal*FX*MK):null;
+ box.innerHTML=(av===true?`<div class="alert o"><b>${n+tl}</b> ${L==="es"?"está disponible.":"is available."} ${pr?(L==="es"?"Precio anual aprox. ":"Approx. yearly price ")+pr:""}</div>`:av===false?`<div class="alert e"><b>${n+tl}</b> ${L==="es"?"ya está ocupado. Prueba otro nombre.":"is taken. Try another name."}</div>`:`<div class="alert e">${L==="es"?"No pudimos revisarlo ahora. Te lo cotizamos por chat o correo.":"We could not check it right now. We will quote it by chat or email."}</div>`)}}</script>
+</main>
+<footer><div class="wrap">
+ <p class="flab">Email</p><a class="fbig" href="mailto:sitelanza@sitelanza.com">sitelanza@sitelanza.com</a>
+ <div class="fg"><div><b>Sitelanza</b>Web design studio for small businesses.<br>© 2026 Sitelanza</div><div><b>Services</b><a href="/website/">Websites</a><a href="/online-store/">Online stores</a><a href="/domains/">Domains</a><a href="/industries/">Industries</a></div><div><b>Company</b><a href="/work/">Our work</a><a href="/how-it-works/">How it works</a><a href="/pricing/">Pricing</a><a href="/faq/">FAQ</a><a href="/book-a-call/">Book a call</a><a href="/credits/">Photo credits</a></div><div><b>Support</b>Monday to Saturday<br>9:00 AM to 7:00 PM<br>Central Time (Chicago)</div></div>
+</div></footer>
+<div class="ov" id="ov"><div class="modal" id="modal"></div></div>
+<div class="chat"><div class="cw" id="cw"><header>Chat with us<button aria-label="Close" onclick="toggleChat()">&times;</button></header>
+<div id="cgate" class="cgate"><p>Sign in to chat with our team. Support hours: Monday to Saturday, 9:00 AM to 7:00 PM Central Time (Chicago).</p><button class="btn" style="width:100%">Sign in to chat</button></div>
+<div class="msgs" id="msgs"></div><form id="cf"><input id="chp" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true"><input id="ci" maxlength="800" placeholder="Type a message" autocomplete="off"><button class="btn sm">Send</button></form></div>
+<button class="cfab" onclick="toggleChat()" aria-label="Chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.9-.9L3 20.5l1.5-4.6A8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z"/></svg><span>Message us</span></button></div>
+<div class="toast" id="toast"></div>
+<script src="/assets/site.js"></script>
+</body></html>

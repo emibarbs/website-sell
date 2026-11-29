@@ -1,4 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://sitelanza.com/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://sitelanza.com/</loc></url>
+  <url><loc>https://sitelanza.com/es/</loc></url>
+  <url><loc>https://sitelanza.com/work/</loc></url>
+  <url><loc>https://sitelanza.com/es/trabajos/</loc></url>
+  <url><loc>https://sitelanza.com/website/</loc></url>
+  <url><loc>https://sitelanza.com/es/pagina-web/</loc></url>
+  <url><loc>https://sitelanza.com/online-store/</loc></url>
+  <url><loc>https://sitelanza.com/es/tienda-en-linea/</loc></url>
+  <url><loc>https://sitelanza.com/pricing/</loc></url>
+  <url><loc>https://sitelanza.com/es/precios/</loc></url>
+  <url><loc>https://sitelanza.com/how-it-works/</loc></url>
+  <url><loc>https://sitelanza.com/es/como-funciona/</loc></url>
+  <url><loc>https://sitelanza.com/book-a-call/</loc></url>
+  <url><loc>https://sitelanza.com/es/agendar-llamada/</loc></url>
+  <url><loc>https://sitelanza.com/faq/</loc></url>
+  <url><loc>https://sitelanza.com/es/preguntas-frecuentes/</loc></url>
+  <url><loc>https://sitelanza.com/domains/</loc></url>
+  <url><loc>https://sitelanza.com/es/dominios/</loc></url>
+  <url><loc>https://sitelanza.com/industries/</loc></url>
+  <url><loc>https://sitelanza.com/es/giros/</loc></url>
+  <url><loc>https://sitelanza.com/credits/</loc></url>
+  <url><loc>https://sitelanza.com/es/creditos/</loc></url>
 </urlset>
