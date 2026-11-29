@@ -376,3 +376,7 @@ footer{background:var(--ink)}
 .ph3:before{top:9px;width:22%;height:9px}
 .num{color:var(--or2)}
 @media(max-width:720px){.dg{grid-template-columns:1fr 1fr;gap:12px}.dgi div.cp{flex-direction:column;align-items:flex-start;gap:4px;padding:10px 12px;font-size:13.5px}.dgi div.cp span{font-size:11px}}
+.hx{min-height:0;padding:clamp(64px,10vw,140px) 0 clamp(64px,9vw,120px)}
+.hx .in{max-width:760px}
+.stage{display:block}.stage .win1{width:100%}.stage .shot img{transition:opacity .45s,transform 6s ease}
+@media(max-width:860px){.hx{padding:56px 0 60px}}
