@@ -401,3 +401,9 @@ footer{background:var(--ink)}
 .t1{right:30px;top:-18px}
 .amc i{white-space:nowrap}
 @media(max-width:860px){.am .tagx{margin:8px 3px 0}.am{padding-bottom:14px}.amc i{padding:7px 11px;font-size:11px}.amh{gap:12px}}
+.hx .lede em{background:none;padding:0 0 6px;border-radius:0;color:var(--tx);font-weight:600;white-space:nowrap;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M2 8.5C30 3 60 3.5 92 6.5S160 10 198 4' fill='none' stroke='%23ff5a1f' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E");
+background-repeat:no-repeat;background-position:0 100%;background-size:0% 10px;animation:ink .9s cubic-bezier(.6,0,.2,1) .7s forwards}
+.hx .lede em+em,.hx .lede em:last-of-type{animation-delay:1.25s}
+@keyframes ink{to{background-size:100% 10px}}
+@media(prefers-reduced-motion:reduce){.hx .lede em{background-size:100% 10px}}
