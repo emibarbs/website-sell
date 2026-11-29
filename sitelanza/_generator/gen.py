@@ -10,7 +10,7 @@ P={ # pricing
 R={ # routes
  'home':('/','/es/'),'work':('/work/','/es/trabajos/'),'web':('/website/','/es/pagina-web/'),'store':('/online-store/','/es/tienda-en-linea/'),
  'pricing':('/pricing/','/es/precios/'),'how':('/how-it-works/','/es/como-funciona/'),'call':('/book-a-call/','/es/agendar-llamada/'),
- 'faq':('/faq/','/es/preguntas-frecuentes/'),'domains':('/domains/','/es/dominios/'),'ind':('/industries/','/es/giros/'),'start':('/start/','/es/empezar/'),'credits':('/credits/','/es/creditos/')}
+ 'faq':('/faq/','/es/preguntas-frecuentes/'),'domains':('/domains/','/es/dominios/'),'ind':('/industries/','/es/giros/'),'start':('/start/','/es/empezar/'),'credits':('/credits/','/es/creditos/'),'contact':('/contact/','/es/contacto/')}
 def r(k,l):return R[k][0 if l=='en' else 1]
 IND=[('contractors','Contractors','Contratistas','Quotes, project galleries and service areas.','Cotizaciones, galería de obras y zonas de servicio.'),
 ('roofers','Roofers','Techos e impermeabilización','Free inspection requests and before and after photos.','Solicitudes de revisión y fotos de antes y después.'),
@@ -28,7 +28,7 @@ WORK=[('Vivlings','https://vivlings.com','vivlings','#d8bf95','Online store','Ti
 ('Lacrilú','https://lacrilu.netlify.app','lacrilu','#fff9f7','Custom invitations studio','Estudio de invitaciones'),('VAELTO','https://vaelto.netlify.app','vaelto','#08090a','Tech product pre-orders','Preventa de producto tecnológico')]
 def t(l,en,es):return es if l=='es' else en
 # ---------- layout ----------
-NAVK=[('work','Work','Trabajos'),('web','Websites','Páginas web'),('store','Online stores','Tiendas en línea'),('pricing','Pricing','Precios'),('how','How it works','Cómo funciona')]
+NAVK=[('work','Work','Trabajos'),('web','Websites','Páginas web'),('store','Online stores','Tiendas en línea'),('pricing','Pricing','Precios'),('how','How it works','Cómo funciona'),('contact','Contact','Contacto')]
 def layout(l,key,title,desc,body,extra_head=''):
   alt=r(key,'es' if l=='en' else 'en') if key in R else ('/es/' if l=='en' else '/')
   can='https://sitelanza.com'+(r(key,l) if key in R else '/')

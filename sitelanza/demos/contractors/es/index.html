@@ -1,38 +1,56 @@
 <!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Summit Builders · Página demo | Sitelanza</title><meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--pg:#f4e3c1;--ac:#e4572e;--ink:#141414}*{box-sizing:border-box;margin:0;padding:0;min-width:0}
-body{font:17px/1.55 "DM Sans",system-ui,sans-serif;background:var(--pg);color:var(--ink);overflow-x:clip}img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
-.demo{background:#111;color:#fff;font-size:14px;padding:9px 16px;display:flex;justify-content:center;gap:14px;flex-wrap:wrap;align-items:center;text-align:center}.demo a{background:#fff;color:#111;padding:5px 12px;border-radius:99px;font-weight:700}
-.mq{background:var(--ink);color:#fff;overflow:hidden;border-block:3px solid var(--ink)}.mq div{display:flex;width:max-content;animation:m 28s linear infinite;font:15px "Lilita One";letter-spacing:.06em;padding:8px 0;white-space:nowrap}.mq span{padding-right:40px}@keyframes m{to{transform:translateX(-50%)}}
-nav{display:flex;justify-content:space-between;align-items:center;padding:18px max(4vw,18px);gap:14px;flex-wrap:wrap}
-.logo{font:28px "Lilita One";color:var(--ac);background:#fff;border:3px solid var(--ink);border-radius:14px;padding:4px 14px;box-shadow:4px 4px 0 var(--ink);transform:rotate(-2deg)}
-.nl{display:flex;gap:18px;font-weight:700}
-.b{display:inline-block;font:20px "Lilita One";letter-spacing:.02em;background:var(--ac);color:#fff;border:3px solid var(--ink);border-radius:14px;padding:12px 22px;box-shadow:5px 5px 0 var(--ink);transition:transform .15s,box-shadow .15s}.b:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}.b.w{background:#fff;color:var(--ink)}
-.hero{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:30px max(4vw,18px) 70px;max-width:1240px;margin:auto}
-.tag{display:inline-block;background:var(--ink);color:#fff;font:14px "Lilita One";letter-spacing:.08em;padding:5px 12px;border-radius:8px;transform:rotate(-1deg);margin-bottom:18px}
-h1{font:clamp(46px,7vw,92px)/0.95 "Lilita One";color:var(--ac);-webkit-text-stroke:2px var(--ink);text-shadow:5px 5px 0 var(--ink);margin-bottom:20px}
-.sub{font-size:20px;max-width:480px;margin-bottom:28px}.cta{display:flex;gap:14px;flex-wrap:wrap}
-.ph{border:3px solid var(--ink);border-radius:22px;overflow:hidden;box-shadow:10px 10px 0 var(--ink);transform:rotate(2deg);background:#fff;animation:f 5s ease-in-out infinite}@keyframes f{50%{transform:rotate(1deg) translateY(-8px)}}
-.ph img{aspect-ratio:4/3;object-fit:cover;width:100%}
-.sec{max-width:1240px;margin:auto;padding:60px max(4vw,18px)}h2{font:clamp(34px,4.6vw,56px)/1 "Lilita One";margin-bottom:28px}
+:root{--bg:#ffffff;--ink:#14202e;--ac:#ea580c;--soft:#f4f1ec;--mut:color-mix(in srgb,var(--ink) 62%,transparent)}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}html{scroll-behavior:smooth;overflow-x:hidden}
+body{font:17px/1.6 "Inter",system-ui,sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden}img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:"Archivo",serif;font-weight:600;line-height:1.05;letter-spacing:-.01em}
+.w{max-width:1200px;margin:auto;padding:0 max(4vw,20px)}
+.demo{background:#111;color:#fff;font:14px/1.4 system-ui,sans-serif;padding:9px 16px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap;align-items:center;text-align:center}.demo a{background:#fff;color:#111;padding:4px 12px;border-radius:99px;font-weight:600}
+.mq{background:var(--ac);color:#fff;overflow:hidden;max-width:100vw}.mq div{display:flex;width:max-content;animation:m 30s linear infinite;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:9px 0}.mq span{padding:0 28px;white-space:nowrap}@keyframes m{to{transform:translateX(-50%)}}
+nav{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}
+nav .w{display:flex;justify-content:space-between;align-items:center;height:70px;gap:16px}
+.logo{font:600 24px "Archivo",serif;white-space:nowrap}.logo i{color:var(--ac);font-style:normal}
+.nl{display:flex;gap:26px;font-weight:500}.nl a:hover{color:var(--ac)}
+.b{display:inline-flex;align-items:center;justify-content:center;background:var(--ac);color:#fff;border-radius:10px;padding:13px 22px;font-weight:600;white-space:nowrap;transition:transform .2s,box-shadow .2s;box-shadow:0 10px 24px -12px var(--ac)}.b:hover{transform:translateY(-2px)}
+.b.o{background:transparent;color:#fff;border:1px solid #ffffff80;box-shadow:none}
+.hero{position:relative;min-height:min(86vh,760px);display:flex;align-items:flex-end;color:#fff;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.06);animation:z 14s ease-out forwards}@keyframes z{to{transform:scale(1)}}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0000 20%,#000000b3 85%)}
+.hero .w{position:relative;z-index:1;padding-bottom:clamp(40px,7vw,90px);width:100%}
+.tag{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;background:#ffffff26;backdrop-filter:blur(6px);padding:7px 14px;border-radius:99px;margin-bottom:20px}
+.hero h1{font-size:clamp(44px,7vw,96px);max-width:900px;margin-bottom:18px}.hero p{font-size:clamp(18px,1.6vw,21px);max-width:560px;opacity:.92;margin-bottom:28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.pts{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}.pts span{font-size:14px;padding:8px 14px;border-radius:99px;background:#ffffff1f;border:1px solid #ffffff33}
+section{padding:clamp(64px,8vw,110px) 0}.soft{background:var(--soft)}
+.k{color:var(--ac);font-weight:600;font-size:14px;letter-spacing:.12em;text-transform:uppercase;display:block;margin-bottom:12px}
+h2{font-size:clamp(34px,4.4vw,56px);margin-bottom:40px;max-width:720px}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-.c{background:#fff;border:3px solid var(--ink);border-radius:20px;overflow:hidden;box-shadow:6px 6px 0 var(--ink);transition:transform .2s}.c:hover{transform:translateY(-6px) rotate(-1deg)}
-.c img{aspect-ratio:16/10;object-fit:cover;width:100%;border-bottom:3px solid var(--ink)}.cb{padding:18px}.cb h3{font:24px "Lilita One";margin-bottom:6px}.pr{display:inline-block;margin-top:12px;background:var(--pg);border:2px solid var(--ink);border-radius:99px;padding:4px 12px;font-weight:700}
-.ab{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;background:var(--ac);color:#fff;border:3px solid var(--ink);border-radius:26px;box-shadow:8px 8px 0 var(--ink);padding:clamp(24px,4vw,48px)}.ab h2{color:#fff;-webkit-text-stroke:1.5px var(--ink)}.ab img{border:3px solid var(--ink);border-radius:18px;aspect-ratio:4/3;object-fit:cover}
-.info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.i{background:#fff;border:3px solid var(--ink);border-radius:18px;padding:20px;box-shadow:5px 5px 0 var(--ink)}.i b{font:20px "Lilita One";display:block;margin-bottom:4px}
-footer{text-align:center;padding:40px 18px 60px;font-weight:500}
-@media(max-width:820px){.hero,.ab{grid-template-columns:1fr}.cards,.info{grid-template-columns:1fr}.nl{display:none}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.c{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 1px 0 #0000000d,0 20px 40px -28px #0006;transition:transform .3s}.c:hover{transform:translateY(-6px)}
+.ci{aspect-ratio:4/3;overflow:hidden}.ci img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.c:hover .ci img{transform:scale(1.06)}
+.cb{padding:22px}.cb h3{font-size:24px;margin-bottom:6px}.cb p{color:var(--mut)}
+.cf{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:10px}.pr{font-weight:700;color:var(--ac)}.cf a{font-weight:600;font-size:15px;border-bottom:1px solid currentColor}
+.ab{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:center}.ab img{border-radius:18px;aspect-ratio:4/5;object-fit:cover;width:100%}
+.ab p{font-size:19px;color:var(--mut);margin-bottom:22px}.ab ul{list-style:none;display:grid;gap:12px}.ab li{display:flex;gap:12px;align-items:center;font-weight:600}.ab li:before{content:"";width:10px;height:10px;border-radius:50%;background:var(--ac);flex:none}
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.gal img{border-radius:14px;width:100%;object-fit:cover;aspect-ratio:3/4;transition:transform .5s}.gal img:hover{transform:scale(1.03)}
+.info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.i{background:#fff;border-radius:14px;padding:24px;box-shadow:0 20px 40px -30px #0005}.i b{display:block;font-family:"Archivo",serif;font-size:22px;margin-bottom:4px}.i span{color:var(--mut)}
+.band{background:var(--ink);color:#fff;border-radius:22px;padding:clamp(32px,5vw,64px);display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;margin-top:40px}.band h3{font-size:clamp(28px,3.4vw,42px);max-width:640px}
+footer{padding:40px 20px 56px;text-align:center;color:var(--mut);font-size:15px}footer a{text-decoration:underline}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+@media(max-width:860px){.cards,.info{grid-template-columns:1fr}.ab{grid-template-columns:1fr}.nl{display:none}.gal{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style></head><body>
 <div class="demo">Página demo para contratistas hecha por Sitelanza. Tu página se hace con tus fotos e información. <a href="/es/empezar/">Quiero una así</a> <a href="/es/giros/">Volver</a></div>
-<div class="mq"><div><span>SUMMIT BUILDERS ★ ABIERTO HOY ★ COTIZACIÓN GRATIS ★ AGENDA EN LÍNEA</span><span>SUMMIT BUILDERS ★ ABIERTO HOY ★ COTIZACIÓN GRATIS ★ AGENDA EN LÍNEA</span><span>SUMMIT BUILDERS ★ ABIERTO HOY ★ COTIZACIÓN GRATIS ★ AGENDA EN LÍNEA</span><span>SUMMIT BUILDERS ★ ABIERTO HOY ★ COTIZACIÓN GRATIS ★ AGENDA EN LÍNEA</span></div></div>
-<nav><span class="logo">Summit Builders</span><div class="nl"><a href="#s">Servicios</a><a href="#a">Nosotros</a><a href="#c">Contacto</a></div><a class="b" href="#c">Cotizar gratis</a></nav>
-<header class="hero"><div><span class="tag">CONTRATISTAS</span><h1>Bien hecho. A tiempo.</h1><p class="sub">Remodelaciones, ampliaciones y reparaciones para tu casa.</p><div class="cta"><a class="b" href="#c">Cotizar gratis</a><a class="b w" href="#s">Ver servicios</a></div></div><div class="ph"><img src="/assets/demos/contractors/0.jpg" alt=""></div></header>
-<section class="sec" id="s"><h2>Lo que hacemos</h2><div class="cards"><div class="c"><img src="/assets/demos/contractors/1.jpg" alt="" loading="lazy"><div class="cb"><h3>Remodelación de cocina</h3><p>Del diseño al último detalle.</p><span class="pr">Desde $85,000</span></div></div><div class="c"><img src="/assets/demos/contractors/2.jpg" alt="" loading="lazy"><div class="cb"><h3>Ampliaciones</h3><p>Más espacio para tu familia.</p><span class="pr">Desde $250,000</span></div></div><div class="c"><img src="/assets/demos/contractors/3.jpg" alt="" loading="lazy"><div class="cb"><h3>Reparaciones</h3><p>Muros, puertas, pisos y más.</p><span class="pr">Desde $1,500</span></div></div></div><p style="margin-top:16px;font-size:14px;opacity:.7">Precios de muestra para este demo.</p></section>
-<section class="sec" id="a"><div class="ab"><div><h2>Por qué elegirnos</h2><p style="font-size:19px">Equipo con experiencia, cotizaciones claras y obras limpias.</p></div><img src="/assets/demos/contractors/2.jpg" alt=""></div></section>
-<section class="sec" id="c"><h2>Visítanos o contáctanos</h2><div class="info"><div class="i"><b>Horario</b>Lun a sáb, 9:00 a 19:00</div><div class="i"><b>WhatsApp</b>Escríbenos a cualquier hora</div><div class="i"><b>Ubicación</b>Google Maps en tu página</div></div><div class="cta" style="margin-top:26px"><a class="b" href="/es/empezar/">Quiero una página así</a></div></section>
-<footer>Summit Builders · Demo por <a href="/es/" style="text-decoration:underline">Sitelanza</a> · <a href="/es/creditos/" style="text-decoration:underline">Créditos de fotos</a></footer>
+<div class="mq"><div><span>Summit Builders</span><span>Abierto hoy</span><span>Cotización gratis</span><span>Agenda en línea</span><span>Summit Builders</span><span>Abierto hoy</span><span>Cotización gratis</span><span>Agenda en línea</span><span>Summit Builders</span><span>Abierto hoy</span><span>Cotización gratis</span><span>Agenda en línea</span><span>Summit Builders</span><span>Abierto hoy</span><span>Cotización gratis</span><span>Agenda en línea</span><span>Summit Builders</span><span>Abierto hoy</span><span>Cotización gratis</span><span>Agenda en línea</span><span>Summit Builders</span><span>Abierto hoy</span><span>Cotización gratis</span><span>Agenda en línea</span></div></div>
+<nav><div class="w"><span class="logo">Summit<i> Builders</i></span><div class="nl"><a href="#s">Servicios</a><a href="#a">Nosotros</a><a href="#g">Galería</a><a href="#c">Contacto</a></div><a class="b" href="#c">Cotizar gratis</a></div></nav>
+<header class="hero"><img src="/assets/demos/contractors/0.jpg" alt=""><div class="w"><span class="tag">Contratistas</span><h1>Bien hecho. A tiempo.</h1><p>Remodelaciones, ampliaciones y reparaciones para tu casa.</p><div class="cta"><a class="b" href="#c">Cotizar gratis</a><a class="b o" href="#s">Ver servicios</a></div><div class="pts"><span>Respuesta rápida</span><span>Precios claros</span><span>Agenda en línea</span></div></div></header>
+<section id="s"><div class="w"><span class="k">Servicios</span><h2>Lo que hacemos</h2><div class="cards"><article class="c rv"><div class="ci"><img src="/assets/demos/contractors/1.jpg" alt="" loading="lazy"></div><div class="cb"><h3>Remodelación de cocina</h3><p>Del diseño al último detalle.</p><div class="cf"><span class="pr">Desde $85,000</span><a href="#c">Cotizar gratis</a></div></div></article><article class="c rv"><div class="ci"><img src="/assets/demos/contractors/2.jpg" alt="" loading="lazy"></div><div class="cb"><h3>Ampliaciones</h3><p>Más espacio para tu familia.</p><div class="cf"><span class="pr">Desde $250,000</span><a href="#c">Cotizar gratis</a></div></div></article><article class="c rv"><div class="ci"><img src="/assets/demos/contractors/3.jpg" alt="" loading="lazy"></div><div class="cb"><h3>Reparaciones</h3><p>Muros, puertas, pisos y más.</p><div class="cf"><span class="pr">Desde $1,500</span><a href="#c">Cotizar gratis</a></div></div></article></div><p style="margin-top:18px;font-size:14px;color:var(--mut)">Precios de muestra para este demo.</p></div></section>
+<section id="a" class="soft"><div class="w ab"><img class="rv" src="/assets/demos/contractors/3.jpg" alt="" loading="lazy"><div class="rv"><span class="k">Nosotros</span><h2 style="margin-bottom:18px">Por qué nos eligen</h2><p>Equipo con experiencia, cotizaciones claras y obras limpias.</p><ul><li>Respuesta rápida</li><li>Precios claros</li><li>Agenda en línea</li></ul></div></div></section>
+<section id="g"><div class="w"><span class="k">Galería</span><h2>Nuestro trabajo</h2><div class="gal rv"><img src="/assets/demos/contractors/0.jpg" alt="" loading="lazy"><img src="/assets/demos/contractors/1.jpg" alt="" loading="lazy"><img src="/assets/demos/contractors/2.jpg" alt="" loading="lazy"><img src="/assets/demos/contractors/3.jpg" alt="" loading="lazy"></div></div></section>
+<section id="c" class="soft"><div class="w"><span class="k">Contacto</span><h2>Visítanos o contáctanos</h2><div class="info"><div class="i rv"><b>Horario</b><span>Lun a sáb, 9:00 a 19:00</span></div><div class="i rv"><b>WhatsApp</b><span>Escríbenos a cualquier hora</span></div><div class="i rv"><b>Ubicación</b><span>Google Maps en tu página</span></div></div>
+<div class="band rv"><h3>¿Quieres una página así para tu negocio?</h3><a class="b" href="/es/empezar/">Empezar con Sitelanza</a></div></div></section>
+<footer>Summit Builders · Demo por <a href="/es/">Sitelanza</a> · <a href="/es/creditos/">Créditos de fotos</a></footer>
+<script>{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.rv').forEach(x=>io.observe(x))}</script>
 </body></html>
