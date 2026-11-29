@@ -7,23 +7,22 @@ for l in ('en','es'):
          (r('how',l),t(l,'Up to 5 days','Hasta 5 días'),t(l,'Delivery, with progress updates','De entrega, con avances')),
          (r('how',l)+'#qr',t(l,'Free QR','QR de regalo'),t(l,'That opens your website','Que abre tu página'))]
   fh=''.join(f'<a class="fact rv d{i+2}" href="{h}"><b>{a}</b><span>{b}</span></a>' for i,(h,a,b) in enumerate(facts))
-  words=t(l,'restaurants|contractors|salons|online stores|bakeries','restaurantes|contratistas|salones|tiendas en línea|panaderías')
-  mq=''.join(f'<a href="/demos/{s}/{"es/" if l=="es" else ""}">{t(l,a,b)}</a><span>·</span>' for s,a,b,_,_ in IND)
+  mq=''.join(f'<a href="/demos/{s}/{"es/" if l=="es" else ""}">{t(l,a,b)}</a>' for s,a,b,_,_ in IND)
   svc=[('web',t(l,'Websites','Páginas web'),t(l,'A professional site that brings you calls, quotes and visits.','Una página profesional que te trae llamadas, cotizaciones y visitas.')),
        ('store',t(l,'Online stores','Tiendas en línea'),t(l,'Ecommerce with cart, payments, login and admin panel.','Ecommerce con carrito, pagos, login y panel de admin.')),
        ('domains',t(l,'Domains','Dominios'),t(l,'Check your .com and get a real annual quote.','Revisa tu .com y obtén la cotización anual real.')),
        ('call',t(l,'Book a call','Agendar llamada'),t(l,'15 minutes on Google Meet to plan your site.','15 minutos por Google Meet para planear tu página.'))]
-  sv=''.join(f'<a class="card rv d{i%4+1}" href="{r(k,l)}"><span class="num">0{i+1}</span><h3>{a}</h3><p>{b}</p><span class="go">{t(l,"Learn more","Ver más")}</span></a>' for i,(k,a,b) in enumerate(svc))
+  sv=''.join(f'<a class="rv" href="{r(k,l)}"><h3>{a}</h3><p>{b}</p><span class="go">{t(l,"Learn more","Ver más")}</span></a>' for i,(k,a,b) in enumerate(svc))
   indc=''.join(f'<a class="ic rv d{i%4+1}" href="/demos/{s}/{"es/" if l=="es" else ""}"><img src="/assets/ind/{s}.jpg" alt="{E(t(l,a,b))}" loading="lazy"><div><b>{E(t(l,a,b))}</b><span>{t(l,"See demo","Ver demo")}</span></div></a>' for i,(s,a,b,_,_) in enumerate(IND[:8]))
   body=f'''<header class="hero"><div class="wrap hg">
- <div><h1 class="rv">{t(l,'Websites that sell for','Páginas web que venden para')} <span class="word" data-words="{words}">{words.split('|')[0]}</span></h1>
+ <div><h1 class="rv">{t(l,'We launch your business online.','Lanzamos tu negocio a internet.')}</h1>
  <p class="lede rv d1">{t(l,'We design your website or online store from scratch. One payment, ready in up to 5 days, and the code is yours.','Diseñamos tu página web o tienda en línea desde cero. Pago único, lista en hasta 5 días y el código es tuyo.')}</p>
  <div class="cta rv d2"><a class="btn" href="{r('start',l)}" data-start>{t(l,'Start a project','Empezar proyecto')}</a><a class="btn g" href="{r('pricing',l)}">{t(l,'See prices','Ver precios')}</a></div>
  <div class="facts">{fh}</div></div>
  <div class="rv d2">{showcase(l)}</div>
 </div></header>
 <div class="mq" aria-label="{t(l,'Industries','Giros')}"><div>{mq}{mq}</div></div>
-<section><div class="wrap"><div class="sh"><span class="k">{t(l,'What we do','Qué hacemos')}</span><div><h2 class="rv">{t(l,'Everything to get your business online.','Todo para que tu negocio venda en internet.')}</h2></div></div><div class="grid g4">{sv}</div></div></section>
+<section><div class="wrap"><div class="sh"><span class="k">{t(l,'What we do','Qué hacemos')}</span><div><h2 class="rv">{t(l,'Everything to get your business online.','Todo para que tu negocio venda en internet.')}</h2></div></div><div class="svl">{sv}</div></div></section>
 <section class="alt"><div class="wrap"><div class="sh"><span class="k">{t(l,'How it works','Cómo funciona')}</span><div><h2 class="rv">{t(l,'Six simple steps.','Seis pasos sencillos.')}</h2><p class="rv d1"><a class="ul" href="{r('how',l)}">{t(l,'See every step in detail','Ver cada paso a detalle')}</a></p></div></div>{steps_slider(l,False)}</div></section>
 <section><div class="wrap"><div class="sh"><span class="k">{t(l,'Demos by industry','Demos por giro')}</span><div><h2 class="rv">{t(l,'See how your site could look.','Mira cómo se vería tu página.')}</h2><p class="rv d1"><a class="ul" href="{r('ind',l)}">{t(l,'See all industries','Ver todos los giros')}</a></p></div></div><div class="ind">{indc}</div></div></section>
 <section class="alt"><div class="wrap"><div class="sh"><span class="k">{t(l,'Pricing','Precios')}</span><div><h2 class="rv">{t(l,'Clear prices. One payment.','Precios claros. Pago único.')}</h2><p class="rv d1"><a class="ul" href="{r('pricing',l)}">{t(l,'See extras and payment terms','Ver extras y formas de pago')}</a></p></div></div>{plan_cards(l)}</div></section>
