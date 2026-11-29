@@ -38,7 +38,7 @@ nav.top .wrap{display:flex;align-items:center;justify-content:space-between;heig
 .hero .btn{background:#fff;color:var(--blue);border-color:#fff}.hero .btn:hover{background:var(--sun);border-color:var(--sun);color:var(--ink)}
 .hero .btn.g{background:transparent;color:#fff;border-color:#ffffff66}.hero .btn.g:hover{border-color:#fff;background:transparent;color:#fff}
 .cta{display:flex;gap:12px;flex-wrap:wrap}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:44px;border-top:1px solid #ffffff40}
+.facts{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:8px;border-top:1px solid #ffffff40}
 .fact{padding:18px 18px 0 0}.fact+.fact{padding-left:18px;border-left:1px solid #ffffff40}
 .fact:hover b{color:var(--sun)}
 .fact b{display:block;font:600 clamp(18px,1.7vw,24px)/1.15 Unbounded,sans-serif;letter-spacing:-.02em;transition:color .2s}
@@ -181,7 +181,7 @@ footer{background:var(--ink);color:#fff;padding:72px 0 40px}
 @keyframes float{50%{transform:translateY(-10px)}}
 @media(max-width:1180px){.links{display:none;position:absolute;top:74px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line)}.links.on{display:flex}.links a{padding:15px max(4vw,20px);border-top:1px solid var(--line)}.links a.on:after{display:none}.burger{display:inline-flex}}
 @media(max-width:960px){.hg,.stp,.layout{grid-template-columns:1fr}.g3,.g4,.ind{grid-template-columns:1fr 1fr}.sum{position:static}.fg{grid-template-columns:1fr 1fr}.row{grid-template-columns:1fr auto}.row p{grid-column:1/-1;grid-row:2}.svl a{grid-template-columns:1fr auto}.svl p{grid-column:1/-1;grid-row:2}}
-@media(max-width:720px){.nr .btn,.sib span{display:none}.sib{width:42px;padding:0}.g2,.g3,.g4,.plans,.two,.ct{grid-template-columns:1fr}.ind{grid-template-columns:1fr 1fr}.facts{grid-template-columns:1fr}.fact,.fact+.fact{padding:14px 0;border-left:0;border-bottom:1px solid #ffffff30}.mrow{grid-template-columns:1fr auto}.mrow span:nth-child(2),.mrow span:nth-child(3){display:none}.cfab span{display:none}.cfab{width:54px;padding:0;justify-content:center}.stp{min-height:0}}
+@media(max-width:720px){.nr .btn,.sib span{display:none}.sib{width:42px;padding:0}.g2,.g3,.g4,.plans,.two,.ct{grid-template-columns:1fr}.ind{grid-template-columns:1fr 1fr}.mrow{grid-template-columns:1fr auto}.mrow span:nth-child(2),.mrow span:nth-child(3){display:none}.cfab span{display:none}.cfab{width:54px;padding:0;justify-content:center}.stp{min-height:0}}
 
 .steps .stabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-bottom:18px}
 .stabs button{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;padding:14px 14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--mut);font:600 14px/1.25 "Instrument Sans",sans-serif;cursor:pointer;position:relative;overflow:hidden;transition:color .2s,border-color .2s,background .2s}
@@ -198,3 +198,17 @@ footer{background:var(--ink);color:#fff;padding:72px 0 40px}
 .wa:hover{transform:translateY(-2px)}.wa svg{width:24px;height:24px}
 @media(max-width:960px){.steps .stabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:720px){.steps .stabs{display:flex;overflow-x:auto}.stabs button{flex:0 0 150px}.wa span{display:none}.wa{width:54px;padding:0;justify-content:center;bottom:84px}}
+
+@media(max-width:720px){
+.hero{padding:36px 0 40px}.hero h1{font-size:36px;line-height:1.05}.hero .lede{font-size:17px;margin:16px 0 22px}
+.hero .cta .btn{flex:1;padding:13px 14px}
+.hg{gap:26px}.logos{gap:6px}.lg{height:46px}
+.facts{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:0}
+.fact,.fact+.fact{padding:14px 8px 0;border-left:1px solid #ffffff40}.fact:first-child{padding-left:0;border-left:0}
+.fact b{font-size:14px}.fact span{font-size:12px}
+.wa,.cfab{height:48px;width:48px;border-radius:14px}.wa{bottom:76px}.wa svg,.cfab svg{width:22px;height:22px}
+.mq{padding:14px 0}.mq a.mqb{padding:8px 18px}
+section{padding:56px 0}.sh{margin-bottom:28px}.ph{padding:40px 0 32px}
+.stp{padding:20px;border-radius:20px}.stp .vis{min-height:220px}
+.svl a{padding:22px 0}.plan{border-radius:22px}
+}

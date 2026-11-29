@@ -19,8 +19,9 @@ for l in ('en','es'):
  <div><h1 class="rv">{t(l,'We launch your business online.','Lanzamos tu negocio a internet.')}</h1>
  <p class="lede rv d1">{t(l,'We design your website or online store from scratch. One payment, ready in up to 5 days, and the code is yours.','Diseñamos tu página web o tienda en línea desde cero. Pago único, lista en hasta 5 días y el código es tuyo.')}</p>
  <div class="cta rv d2"><a class="btn" href="{r('start',l)}" data-start>{t(l,'Start a project','Empezar proyecto')}</a><a class="btn g" href="{r('pricing',l)}">{t(l,'See prices','Ver precios')}</a></div>
- <div class="facts">{fh}</div></div>
+</div>
  <div class="rv d2">{showcase(l)}</div>
+ <div class="facts">{fh}</div>
 </div></header>
 <div class="mq" aria-label="{t(l,'Industries','Giros')}"><div>{mq}{mq}</div></div>
 <section><div class="wrap"><div class="sh"><span class="k">{t(l,'What we do','Qué hacemos')}</span><div><h2 class="rv">{t(l,'Everything to get your business online.','Todo para que tu negocio venda en internet.')}</h2></div></div><div class="svl">{sv}</div></div></section>
