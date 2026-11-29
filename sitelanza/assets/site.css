@@ -407,3 +407,13 @@ background-repeat:no-repeat;background-position:0 100%;background-size:0% 10px;a
 .hx .lede em+em,.hx .lede em:last-of-type{animation-delay:1.25s}
 @keyframes ink{to{background-size:100% 10px}}
 @media(prefers-reduced-motion:reduce){.hx .lede em{background-size:100% 10px}}
+.hx{flex-direction:column;padding-bottom:0}
+.smq{width:100%;overflow:hidden;margin-top:clamp(44px,6vw,72px);padding:10px 0 clamp(40px,5vw,64px);-webkit-mask:linear-gradient(90deg,#0000,#000 8%,#000 92%,#0000);mask:linear-gradient(90deg,#0000,#000 8%,#000 92%,#0000)}
+.smq>div{display:flex;gap:22px;width:max-content;animation:mq 60s linear infinite}
+.smq:hover>div{animation-play-state:paused}
+.sc{flex:none;width:clamp(240px,24vw,340px);border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 24px 40px -24px #0005,0 0 0 1px #0000000d;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.sc:nth-child(odd){transform:translateY(14px) rotate(-1.2deg)}.sc:nth-child(even){transform:rotate(1deg)}
+.sc:hover{transform:translateY(-6px) rotate(0) scale(1.03)}
+.sc .bar{height:22px;padding:0 10px}.sc .bar i{width:7px;height:7px}
+.sc img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+@media(max-width:860px){.hx{padding-bottom:0}.sc{width:220px}.smq{margin-top:40px}}
