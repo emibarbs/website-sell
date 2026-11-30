@@ -33,7 +33,8 @@ $$('[data-words]').forEach(el=>{const w=el.dataset.words.split('|');let i=0;setI
 /* sliders */
 $$('.slider').forEach(sl=>{const tr=sl.querySelector('.track'),ss=[...tr.children],dots=sl.querySelector('.dots'),auto=+sl.dataset.auto||0;let cur=0,tm=null;
  if(dots)dots.innerHTML=ss.map((_,i)=>`<button aria-label="Slide ${i+1}"></button>`).join('');
- const go=i=>{cur=(i+ss.length)%ss.length;tr.scrollTo({left:ss[cur].offsetLeft-tr.offsetLeft,behavior:'smooth'})};
+ const setOn=i=>{dots&&[...dots.children].forEach((d,j)=>d.classList.toggle('on',j===i));sl.querySelectorAll('[data-for]').forEach(x=>x.classList.toggle('on',+x.dataset.for===i))};
+ const go=i=>{cur=(i+ss.length)%ss.length;setOn(cur);tr.scrollTo({left:ss[cur].offsetLeft-tr.offsetLeft,behavior:'smooth'})};
  const mark=()=>{const i=Math.round(tr.scrollLeft/tr.clientWidth);cur=i;dots&&[...dots.children].forEach((d,j)=>d.classList.toggle('on',j===i));sl.querySelectorAll('[data-for]').forEach(x=>x.classList.toggle('on',+x.dataset.for===i));sl.dispatchEvent(new CustomEvent('slide',{detail:i}))};
  tr.addEventListener('scroll',()=>{clearTimeout(tr._t);tr._t=setTimeout(mark,80)});mark();
  const stop=()=>{clearInterval(tm);tm=null};
