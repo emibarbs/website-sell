@@ -431,3 +431,4 @@ body:has(#cw.on) .wa{opacity:0;pointer-events:none;transform:scale(.8)}.wa{trans
 .tagx:before{content:"";width:20px;height:20px;margin:0;border-radius:6px;vertical-align:0;background:var(--or) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23141414' stroke-width='3.4' stroke-linecap='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/12px no-repeat}
 @media(max-width:860px){.am .tagx{display:inline-flex}}
 .tagx,[data-theme=dark] .tagx{background:#141414;color:#fff;box-shadow:0 0 0 1px #ffffff2e,0 12px 26px -10px #00000080}
+.tagx:before{background:#2763EA url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3.4' stroke-linecap='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/12px no-repeat}
