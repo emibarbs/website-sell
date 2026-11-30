@@ -98,5 +98,5 @@ boot();
 }
 (function(){const n=document.getElementById('names');if(!n)return;const bs=[...n.querySelectorAll('button')],img=document.querySelector('#stg img'),a=document.getElementById('stg'),cap=document.getElementById('cap2');let i=0,tm;
 const go=k=>{i=k;bs.forEach((b,j)=>b.classList.toggle('on',j===k));const b=bs[k];img.style.opacity=0;setTimeout(()=>{img.src=b.dataset.src;img.style.opacity=1},250);a.href=b.dataset.url;const su=document.getElementById('stgu');if(su)su.textContent=b.dataset.url.replace('https://','');const p=b.dataset.cap.split(', ');cap.innerHTML='<b>'+p[0]+'</b>, '+p.slice(1).join(', ')};
-const run=()=>{clearInterval(tm);tm=setInterval(()=>go((i+1)%bs.length),3200)};bs.forEach((b,j)=>b.onclick=()=>{go(j);run()});run()})();
+bs.forEach((b,j)=>{b.onclick=()=>{go(j);clearTimeout(tm);tm=setTimeout(()=>go(0),8000)};b.onmouseenter=()=>{clearTimeout(tm);go(j)}});n.onmouseleave=()=>{clearTimeout(tm);tm=setTimeout(()=>go(0),1500)}})();
 addEventListener('scroll',()=>document.querySelector('nav.top')?.classList.toggle('scd',scrollY>10),{passive:true});
