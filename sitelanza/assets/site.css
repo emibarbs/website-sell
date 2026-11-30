@@ -417,3 +417,9 @@ background-repeat:no-repeat;background-position:0 100%;background-size:0% 10px;a
 .sc .bar{height:22px;padding:0 10px}.sc .bar i{width:7px;height:7px}
 .sc img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
 @media(max-width:860px){.hx{padding-bottom:0}.sc{width:220px}.smq{margin-top:40px}}
+nav.top{background:var(--bg2);backdrop-filter:none;-webkit-backdrop-filter:none;transform:translateZ(0)}
+.sc.big{width:clamp(320px,34vw,480px)}
+
+.sc{position:relative}
+@media(max-width:720px){.sc.big{width:300px}}
+@media(max-width:420px){nav.top .wrap{gap:8px}.nr{gap:6px}.ib,.sib{width:38px;height:38px}.brand{font-size:18px;gap:8px;min-width:0}.brand img{width:26px;height:26px}}
