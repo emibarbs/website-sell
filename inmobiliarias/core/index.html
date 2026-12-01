@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CORE Bienes Raíces | Propiedades en Monterrey</title>
+<meta name="description" content="Casas, departamentos, locales, oficinas, terrenos y naves industriales en venta y renta en Monterrey. CORE Bienes Raíces.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2b2b2b;--g:#8a8a8a;--g2:#6b6b6b;--line:#e4e2de;--bg:#f7f6f4;--card:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Jost,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+header{position:sticky;top:0;z-index:30;background:rgba(43,43,43,.96);backdrop-filter:blur(8px);color:#fff}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo svg{width:30px;height:30px}
+.logo b{font-weight:300;font-size:24px;letter-spacing:.12em;line-height:1}
+.logo small{display:block;font-size:9px;letter-spacing:.32em;font-weight:400;opacity:.8;margin-top:3px}
+.nav ul{display:flex;gap:28px;list-style:none;font-size:14px;letter-spacing:.06em}
+.nav ul a{opacity:.85}.nav ul a:hover{opacity:1}
+.cta{border:1px solid rgba(255,255,255,.6);padding:8px 16px;border-radius:2px}
+@media(max-width:760px){.nav ul li:not(.k){display:none}}
+.hero{position:relative;min-height:78vh;display:flex;align-items:flex-end;color:#fff;background:#2b2b2b}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.hero .wrap{position:relative;padding-bottom:56px;width:100%}
+.hero h1{font-weight:300;font-size:clamp(34px,6vw,64px);line-height:1.08;max-width:760px;letter-spacing:.01em}
+.hero p{margin-top:14px;font-size:clamp(15px,2vw,18px);max-width:560px;opacity:.9;font-weight:300}
+.search{margin-top:30px;background:#fff;color:var(--ink);display:grid;grid-template-columns:repeat(3,1fr) auto;gap:0;border-radius:3px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.search label{padding:12px 18px;border-right:1px solid var(--line);display:flex;flex-direction:column}
+.search span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--g)}
+.search select{border:0;font:inherit;font-size:16px;background:transparent;padding:2px 0;outline:none;color:var(--ink);cursor:pointer}
+.search button{border:0;background:var(--ink);color:#fff;font:inherit;padding:0 30px;font-size:15px;letter-spacing:.08em;cursor:pointer}
+@media(max-width:760px){.search{grid-template-columns:1fr}.search label{border-right:0;border-bottom:1px solid var(--line)}.search button{padding:16px}}
+section{padding:72px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:30px}
+.eyebrow{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--g)}
+h2{font-weight:300;font-size:clamp(28px,4vw,42px);line-height:1.1;margin-top:6px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#fff;padding:7px 14px;border-radius:30px;font-size:14px;cursor:pointer;font-family:inherit;color:var(--ink)}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.count{color:var(--g2);font-size:14px;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px}
+.card{background:var(--card);border-radius:3px;overflow:hidden;cursor:pointer;transition:transform .25s,box-shadow .25s;border:1px solid var(--line)}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,0,0,.08)}
+.ph{position:relative;aspect-ratio:4/3;overflow:hidden;background:#ddd}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .ph img{transform:scale(1.04)}
+.tag{position:absolute;top:12px;left:12px;background:#fff;font-size:11px;letter-spacing:.16em;text-transform:uppercase;padding:5px 10px;border-radius:2px}
+.tag.v{background:var(--ink);color:#fff}
+.cb{padding:18px 18px 20px}
+.cb .z{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--g)}
+.cb h3{font-weight:400;font-size:19px;line-height:1.25;margin:6px 0 10px}
+.cb .pr{font-weight:600;font-size:17px}
+.cb .m{font-size:14px;color:var(--g2);margin-top:4px}
+.empty{padding:40px;text-align:center;color:var(--g2);background:#fff;border:1px dashed var(--line)}
+.about{background:#fff}
+.about .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center}
+.about p{font-size:18px;font-weight:300;color:#444;margin-top:18px}
+.about .ims{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.about .ims img{aspect-ratio:3/4;object-fit:cover;border-radius:3px}
+.about .ims img:nth-child(2){margin-top:40px}
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);margin-top:28px;border:1px solid var(--line)}
+.cats div{background:#fff;padding:16px}
+.cats b{display:block;font-weight:500;font-size:26px}.cats span{font-size:13px;color:var(--g2)}
+@media(max-width:860px){.about .wrap{grid-template-columns:1fr}}
+.contact{background:var(--ink);color:#fff}
+.contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.contact h2{color:#fff}
+.contact p{opacity:.8;margin-top:12px;font-weight:300}
+.cl{display:flex;flex-direction:column;gap:12px}
+.cl a{display:flex;justify-content:space-between;align-items:center;border:1px solid rgba(255,255,255,.25);padding:18px 20px;border-radius:3px;font-size:17px;transition:background .2s}
+.cl a:hover{background:rgba(255,255,255,.06)}
+.cl small{font-size:11px;letter-spacing:.18em;text-transform:uppercase;opacity:.6}
+@media(max-width:760px){.contact .wrap{grid-template-columns:1fr}}
+footer{background:#222;color:#aaa;font-size:13px;padding:22px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+/* modal */
+.md{position:fixed;inset:0;z-index:50;background:rgba(20,20,20,.7);display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:30px 14px}
+.md.on{display:flex}
+.box{background:#fff;max-width:1000px;width:100%;border-radius:4px;overflow:hidden;position:relative}
+.x{position:absolute;top:12px;right:12px;z-index:3;width:40px;height:40px;border-radius:50%;border:0;background:#fff;font-size:22px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.gal{position:relative;background:#111;aspect-ratio:16/9}
+.gal img{width:100%;height:100%;object-fit:contain}
+.gal .nb{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.9);cursor:pointer;font-size:20px;font-family:inherit}
+.gal .pv{left:12px}.gal .nx{right:12px}
+.thumbs{display:flex;gap:8px;padding:10px;overflow-x:auto;background:#f2f1ef}
+.thumbs img{width:86px;height:62px;object-fit:cover;border-radius:2px;cursor:pointer;opacity:.6}
+.thumbs img.on{opacity:1;outline:2px solid var(--ink)}
+.mb{display:grid;grid-template-columns:1.4fr 1fr;gap:34px;padding:28px}
+.mb h3{font-weight:400;font-size:26px;line-height:1.2;margin:6px 0}
+.mb .u{color:var(--g2)}
+.mb .d p{margin-top:12px;color:#444}
+.side{background:var(--bg);padding:22px;border-radius:3px;align-self:start}
+.side .pr{font-size:22px;font-weight:600;margin:4px 0 16px}
+.sp{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:18px}
+.sp td{padding:8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.sp td:first-child{color:var(--g2);padding-right:12px;white-space:nowrap}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px;border-radius:3px;font-size:15px;letter-spacing:.04em;margin-top:10px;border:1px solid var(--ink);cursor:pointer;font-family:inherit}
+.btn.dk{background:var(--ink);color:#fff}
+.btn svg{width:18px;height:18px}
+@media(max-width:760px){.mb{grid-template-columns:1fr;padding:20px}.gal{aspect-ratio:4/3}}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="logo" href="#"><svg viewBox="0 0 30 30" fill="none" stroke="#fff" stroke-width="1.4"><path d="M3 28V14L15 4l12 10v14"/></svg><span><b>CORE</b><small>BIENES RAÍCES</small></span></a>
+<ul><li><a href="#propiedades">Propiedades</a></li><li><a href="#nosotros">Nosotros</a></li><li class="k"><a class="cta" href="#contacto">Contacto</a></li></ul>
+</div></header>
+
+<div class="hero"><img src="img/casa-elite-premier-1.jpg" alt="">
+<div class="wrap">
+<span class="eyebrow" style="color:#ddd">Monterrey, Nuevo León</span>
+<h1>Tu aliado confiable en el mundo de los bienes raíces</h1>
+<p>La casa de tus sueños, una oportunidad de inversión o el espacio perfecto para tu negocio.</p>
+<form class="search" onsubmit="event.preventDefault();go()">
+<label><span>Operación</span><select id="fop"><option value="">Venta y renta</option><option>Venta</option><option>Renta</option></select></label>
+<label><span>Tipo</span><select id="ftipo"><option value="">Todos los tipos</option><option>Casa</option><option>Comercial</option><option>Departamento</option><option>Industrial</option><option>Local comercial</option><option>Oficina</option><option>Terreno</option></select></label>
+<label><span>Zona</span><select id="fzona"><option value="">Todas las zonas</option><option>Apodaca</option><option>Carretera Nacional</option><option>Cumbres</option><option>García</option><option>Obispado</option><option>San Jerónimo</option><option>San Nicolás</option><option>Santa Catarina</option><option>Valle</option><option>Zona Tec</option></select></label>
+<button>Buscar</button>
+</form>
+</div></div>
+
+<section id="propiedades"><div class="wrap">
+<div class="head rv"><div><span class="eyebrow">Propiedades disponibles</span><h2>Encuentra tu espacio</h2></div>
+<div class="chips" id="chips"></div></div>
+<div class="count" id="count"></div>
+<div class="grid" id="grid"></div>
+</div></section>
+
+<section class="about" id="nosotros"><div class="wrap">
+<div class="rv"><span class="eyebrow">Nosotros</span><h2>Somos CORE</h2>
+<p>Tu aliado confiable en el mundo de los bienes raíces. Ya sea que estés buscando la casa de tus sueños, una oportunidad de inversión o el espacio perfecto para tu negocio, estás en el lugar correcto.</p>
+<div class="cats" id="cats"></div></div>
+<div class="ims rv"><img src="img/residencia-la-montana-1.jpg" alt=""><img src="img/depto-torre-gaia-1.jpg" alt=""></div>
+</div></section>
+
+<section class="contact" id="contacto"><div class="wrap">
+<div class="rv"><span class="eyebrow" style="color:#bbb">Contacto</span><h2>Agenda tu cita</h2><p>Cuéntanos qué buscas y te ayudamos a encontrar la propiedad ideal.</p></div>
+<div class="cl rv">
+<a href="tel:+528180208877"><span><small>Llámanos</small><br>81 8020 8877</span><span>Llamar</span></a>
+<a href="https://wa.me/5218180208877" target="_blank"><span><small>WhatsApp</small><br>81 8020 8877</span><span>Escribir</span></a>
+<a href="mailto:hola@coreinmuebles.com"><span><small>Correo</small><br>hola@coreinmuebles.com</span><span>Enviar</span></a>
+</div></div></section>
+
+<footer><div class="wrap"><span>© CORE Bienes Raíces · Monterrey, N.L.</span><span>coreinmuebles.com</span></div></footer>
+
+<div class="md" id="md" onclick="if(event.target===this)cl()"><div class="box" id="box"></div></div>
+
+<script>
+const D=[{"id": "local-san-nicolas", "t": "Local comercial en renta en San Nicolás", "op": "Renta", "tipo": "Local comercial", "zona": "San Nicolás", "ub": "Av. Adolfo López Mateos, muy cerca de Walmart, San Nicolás", "precio": "$26,448 + mtto $1,851", "m2": "69.60 m²", "specs": [["Superficie", "69.60 m²"], ["Plaza", "Comercial de 1 piso"], ["Estacionamiento", "Sí"]], "desc": ["Local en plaza comercial de 1 piso con estacionamiento, sobre Av. Adolfo López Mateos, muy cerca de Walmart. Ubicación privilegiada.", "Cuéntanos qué giro es tu negocio, podemos ayudarte a encontrar el local ideal."], "ims": ["local-san-nicolas-1.jpg", "local-san-nicolas-2.jpg"]}, {"id": "local-san-jeronimo", "t": "Local AAA en renta en San Jerónimo", "op": "Renta", "tipo": "Local comercial", "zona": "San Jerónimo", "ub": "Av. Puerta del Sol, San Jerónimo", "precio": "$31,939.60 + mtto $2,235.77", "m2": "72.69 m²", "specs": [["Superficie", "72.69 m²"], ["Plaza", "Comercial de 1 piso"], ["Estacionamiento", "Sí"], ["Estado", "En obra, confirmar fecha de entrega"]], "desc": ["Local AAA en plaza comercial de 1 piso con estacionamiento disponible, sobre Av. Puerta del Sol."], "ims": ["local-san-jeronimo-1.jpg", "local-san-jeronimo-2.jpg"]}, {"id": "residencia-la-montana", "t": "Residencia de lujo en venta La Montaña", "op": "Venta", "tipo": "Casa", "zona": "Cumbres", "ub": "La Montaña / Dominio Cumbres", "precio": "$5,000,000", "m2": "171 m² T / 230 m² C", "specs": [["Terreno", "171 m²"], ["Construcción", "230 m²"], ["Niveles", "2"], ["Recámaras", "3, con baño y vestidor"], ["Cochera", "Para 3 carros"]], "desc": ["Para estrenar, diseño de arquitecto contemporáneo de lujo.", "Family room, área para escritorio u oficina, amplia cochera con pasillo lateral, puertas de madera a la medida, mármol Santo Tomás en lavabos y elegante fachada contemporánea con lambrín.", "Frente a parque, techos altos, amplio patio y cisterna."], "ims": ["residencia-la-montana-1.jpg", "residencia-la-montana-2.jpg", "residencia-la-montana-3.jpg"]}, {"id": "local-obispado", "t": "Local AAA en renta en Obispado", "op": "Renta", "tipo": "Local comercial", "zona": "Obispado", "ub": "Obispado, Monterrey", "precio": "$26,424 + mtto $1,849.68", "m2": "66.06 m²", "specs": [["Superficie", "66.06 m²"], ["Plaza", "Comercial de 1 piso"], ["Estacionamiento", "Sí"]], "desc": ["Local AAA en plaza comercial de 1 piso, con estacionamiento.", "Contáctanos para ver más opciones de locales comerciales."], "ims": ["local-obispado-1.jpg"]}, {"id": "casa-alcazar-dominio-cumbres", "t": "Casa en renta Dominio Cumbres / Alcázar Residencial", "op": "Renta", "tipo": "Casa", "zona": "Cumbres", "ub": "Alcázar Residencial, Dominio Cumbres (arriba de Leones)", "precio": "$36,000 incluye mtto", "m2": "", "specs": [["Niveles", "3"], ["Recámaras", "3, con baño completo"], ["Principal", "Con baño y vestidor"], ["Extras", "Sótano social, patio, cuarto de servicio"]], "desc": ["Casa nueva con amplios espacios en una exclusiva zona rodeada de montañas.", "Amplia sala y comedor, cocina de gran tamaño con granito, estancia, sótano social y patio. Lavandería y cuarto de servicio con baño.", "Amenidades: alberca, casa club de gran tamaño, juegos infantiles, cancha y parque para perros."], "ims": ["casa-alcazar-dominio-cumbres-1.jpg", "casa-alcazar-dominio-cumbres-2.jpg", "casa-alcazar-dominio-cumbres-3.jpg"]}, {"id": "casa-puerta-de-hierro", "t": "Casa en renta Puerta de Hierro / Linces", "op": "Renta", "tipo": "Casa", "zona": "Cumbres", "ub": "Puerta de Hierro / Linces, Cumbres", "precio": "$45,000 incluye mtto", "m2": "", "specs": [["Niveles", "3, esquina, descendente"], ["Recámaras", "3, con baño completo"], ["Principal", "Con baño y vestidor"], ["Equipamiento", "Totalmente equipada"]], "desc": ["Estancia de TV, sótano con estancia social, oficina y patio con jardín. Cuarto de servicio con baño completo.", "Amenidades: casa club con alberca, cancha de fútbol, parque con juegos infantiles y áreas verdes."], "ims": ["casa-puerta-de-hierro-1.jpg", "casa-puerta-de-hierro-2.jpg", "casa-puerta-de-hierro-3.jpg"]}, {"id": "casa-venta-chelsea", "t": "Casa en venta Cumbres San Agustín / Chelsea", "op": "Venta", "tipo": "Casa", "zona": "Cumbres", "ub": "Cumbres San Agustín, sector Chelsea", "precio": "$6,500,000", "m2": "", "specs": [["Niveles", "3"], ["Recámaras", "3, con baño completo"], ["Principal", "Con baño y vestidor"], ["Extras", "Estancia con baño y terraza en 3er nivel, patio"]], "desc": ["Privada de lujo con todas las amenidades: canchas, jardines, área de juegos infantiles, alberca, área de asadores y casa club."], "ims": ["casa-venta-chelsea-1.jpg", "casa-venta-chelsea-2.jpg", "casa-venta-chelsea-3.jpg"]}, {"id": "terreno-sierra-alta", "t": "Terreno en venta Sierra Alta 9no Sector", "op": "Venta", "tipo": "Terreno", "zona": "Carretera Nacional", "ub": "Sierra Alta 9no Sector, Zona Carretera Nacional", "precio": "$11,800,000", "m2": "1,030.5 m²", "specs": [["Superficie", "1,030.5 m²"], ["Frente", "30 m"], ["Topografía", "Descendente"]], "desc": ["Para construir tu hogar con amplios espacios y vistas espectaculares, en zona de alta plusvalía.", "Ideal para proyecto con vistas y áreas sociales con sótano."], "ims": ["terreno-sierra-alta-1.jpg", "terreno-sierra-alta-2.jpg", "terreno-sierra-alta-3.jpg"]}, {"id": "depto-dream-lagoons", "t": "Departamento en renta Dream Lagoons Apodaca", "op": "Renta", "tipo": "Departamento", "zona": "Apodaca", "ub": "Dream Lagoons, Apodaca (cerca del aeropuerto)", "precio": "$21,000 mtto incluido", "m2": "", "specs": [["Piso", "1er piso"], ["Recámaras", "2"], ["Baños", "2"], ["Estacionamiento", "2 cajones"], ["Equipamiento", "Equipado y amueblado"]], "desc": ["Cerca de la zona industrial de Apodaca y del aeropuerto.", "Complejo con laguna artificial, albercas, playa con arena y palmeras, gimnasio y seguridad 24/7.", "Lavandería, acceso directo al jardín y vista a la laguna."], "ims": ["depto-dream-lagoons-1.jpg", "depto-dream-lagoons-2.jpg", "depto-dream-lagoons-3.jpg"]}, {"id": "patio-logistico-santa-catarina", "t": "Patio logístico / industrial en renta Santa Catarina", "op": "Renta", "tipo": "Industrial", "zona": "Santa Catarina", "ub": "Santa Catarina, sobre avenida principal", "precio": "$100 por m²", "m2": "7,500 m²", "specs": [["Superficie", "7,500 m²"], ["Oficinas", "2 niveles"], ["Incluye", "Bodega, baños, techado, alumbrado, cisterna"]], "desc": ["Propiedad AAA para uso logístico, industrial o comercial.", "Ideal para giro industrial, transportes o maquinaria."], "ims": ["patio-logistico-santa-catarina-1.jpg", "patio-logistico-santa-catarina-2.jpg", "patio-logistico-santa-catarina-3.jpg"]}, {"id": "oficina-valle", "t": "Oficina en renta en Valle", "op": "Renta", "tipo": "Oficina", "zona": "Valle", "ub": "A media cuadra de Calzada San Pedro y Morones", "precio": "$27,900 incluye mtto", "m2": "46 m²", "specs": [["Superficie", "46 m²"], ["Piso", "2do piso"], ["Estacionamiento", "3 cajones"], ["Incluye", "Ventanal a la avenida, área de café, baño"]], "desc": ["Oficina en 2do piso con ventanal a la avenida, a media cuadra de Calzada San Pedro y Morones."], "ims": ["oficina-valle-1.jpg", "oficina-valle-2.jpg", "oficina-valle-3.jpg"]}, {"id": "depto-torre-gaia", "t": "Departamento en renta Torre Gaia 1", "op": "Renta", "tipo": "Departamento", "zona": "Carretera Nacional", "ub": "Torre Gaia 1, Colinas del Huajuco / Carretera Nacional", "precio": "$32,000 incluye mtto", "m2": "134 m²", "specs": [["Superficie", "134 m²"], ["Recámaras", "3"], ["Baños", "2 ½"], ["Estacionamiento", "2 cajones + bodega"], ["Extras", "Terraza"]], "desc": ["Totalmente equipado, vistas espectaculares y amplios espacios.", "Todas las amenidades."], "ims": ["depto-torre-gaia-1.jpg", "depto-torre-gaia-2.jpg", "depto-torre-gaia-3.jpg"]}, {"id": "nave-garcia", "t": "Nave industrial en renta Libramiento Noreste / García", "op": "Renta", "tipo": "Industrial", "zona": "García", "ub": "Parque Industrial Libramiento Noreste, García", "precio": "$95 por m²", "m2": "3,600 m² terreno", "specs": [["Terreno", "3,600 m²"], ["Bodega", "2,850 m²"], ["Oficinas", "70 m²"], ["Andenes", "3 con rampa"], ["Altura", "9.5 m"], ["Cajones", "12"], ["Firme", "Concreto de 15 cm"], ["Energía", "30 kVA"]], "desc": ["2 baños. Disponibilidad inmediata."], "ims": ["nave-garcia-1.jpg", "nave-garcia-2.jpg"]}, {"id": "casa-renta-chelsea", "t": "Casa en renta Cumbres San Agustín / Chelsea", "op": "Renta", "tipo": "Casa", "zona": "Cumbres", "ub": "Cumbres San Agustín, sector Chelsea", "precio": "$30,000 incluye mtto", "m2": "", "specs": [["Niveles", "3"], ["Recámaras", "3, todas con baño completo"], ["Principal", "Con amplio vestidor"], ["Requisitos", "Póliza de arrendamiento y mes de depósito"]], "desc": ["Privada con acceso controlado y amenidades de primer nivel.", "Estancia multifuncional de gran tamaño con baño completo y acceso a terraza, ideal para home office o sala de TV. Patio de buen tamaño.", "Disponible para renta inmediata."], "ims": ["casa-renta-chelsea-1.jpg", "casa-renta-chelsea-2.jpg", "casa-renta-chelsea-3.jpg"]}, {"id": "casa-elite-premier", "t": "Casa nueva en venta Cumbres Elite Premier", "op": "Venta", "tipo": "Casa", "zona": "Cumbres", "ub": "Cumbres Elite Premier, sector Everest", "precio": "$8,500,000", "m2": "160 m² T / 330 m² C", "specs": [["Terreno", "160 m²"], ["Construcción", "330 m²"], ["Niveles", "3"], ["Recámaras", "3, con baño completo"], ["Equipamiento", "Cocina integral, clósets y vestidor"]], "desc": ["Residencia para estrenar con acabados de lujo y vistas espectaculares.", "Espacios amplios, iluminados y techos altos. Estancia familiar y área social en 3er nivel con doble terraza.", "Privada de lujo con alberca y casa club."], "ims": ["casa-elite-premier-1.jpg", "casa-elite-premier-2.jpg"]}, {"id": "propiedad-zona-tec", "t": "Propiedad con permiso de alcohol en venta, Zona Tec", "op": "Venta", "tipo": "Comercial", "zona": "Zona Tec", "ub": "Col. Buenos Aires, casi esquina con Av. Revolución", "precio": "$40,000,000", "m2": "1,336.35 m² T / 1,301 m² C", "specs": [["Terreno", "1,336.35 m²"], ["Construcción", "1,301 m²"], ["Uso", "Mixto"], ["Permiso", "De alcohol"]], "desc": ["Inversión con potencial de rentabilidad inmediata gracias a su uso de suelo y a su permiso de alcohol.", "Perfecta para franquicias, locales comerciales o proyectos de housing."], "ims": ["propiedad-zona-tec-1.jpg", "propiedad-zona-tec-2.jpg"]}, {"id": "depto-paralelo-obispado", "t": "Departamento en renta Torre Paralelo Obispado", "op": "Renta", "tipo": "Departamento", "zona": "Obispado", "ub": "Torre Paralelo, Obispado", "precio": "$25,000 incluye mtto", "m2": "", "specs": [["Recámaras", "2"], ["Baños", "2"], ["Estacionamiento", "2 cajones"], ["Extras", "Cocina equipada, doble balcón"]], "desc": ["Cerca de principales avenidas, centros comerciales y área médica.", "La torre cuenta con dos salones de eventos y área de asadores."], "ims": ["depto-paralelo-obispado-1.jpg", "depto-paralelo-obispado-2.jpg", "depto-paralelo-obispado-3.jpg"]}];
+const $=s=>document.querySelector(s);
+const WA="5218180208877";
+let st={op:"",tipo:"",zona:""},cur=null,ix=0;
+function card(p){return `<article class="card rv" onclick="op('${p.id}')"><div class="ph"><img loading="lazy" src="img/${p.ims[0]}" alt="${p.t}"><span class="tag ${p.op=='Venta'?'v':''}">${p.op}</span></div><div class="cb"><div class="z">${p.zona} · ${p.tipo}</div><h3>${p.t}</h3><div class="pr">${p.precio}</div>${p.m2?`<div class="m">${p.m2}</div>`:''}</div></article>`}
+function render(){const L=D.filter(p=>(!st.op||p.op==st.op)&&(!st.tipo||p.tipo==st.tipo)&&(!st.zona||p.zona==st.zona));
+$('#grid').innerHTML=L.length?L.map(card).join(''):'<div class="empty">No hay propiedades con esos filtros. Escríbenos y te ayudamos a encontrarla.</div>';
+$('#count').textContent=L.length+(L.length==1?' propiedad':' propiedades');
+$('#chips').innerHTML=['','Venta','Renta'].map(o=>`<button class="chip ${st.op==o?'on':''}" onclick="st.op='${o}';$('#fop').value='${o}';render()">${o||'Todas'}</button>`).join('');
+obs();}
+function go(){st={op:$('#fop').value,tipo:$('#ftipo').value,zona:$('#fzona').value};render();$('#propiedades').scrollIntoView({behavior:'smooth'})}
+function op(id){cur=D.find(p=>p.id==id);ix=0;const p=cur;const msg=encodeURIComponent('Hola, me interesa: '+p.t+' ('+p.precio+')');
+$('#box').innerHTML=`<button class="x" onclick="cl()">×</button><div class="gal"><img id="gi" src="img/${p.ims[0]}" alt="">${p.ims.length>1?'<button class="nb pv" onclick="nv(-1)">‹</button><button class="nb nx" onclick="nv(1)">›</button>':''}</div>
+${p.ims.length>1?`<div class="thumbs">${p.ims.map((m,i)=>`<img src="img/${m}" class="${i?'':'on'}" onclick="sh(${i})">`).join('')}</div>`:''}
+<div class="mb"><div><span class="eyebrow">${p.op} · ${p.tipo}</span><h3>${p.t}</h3><div class="u">${p.ub}</div><div class="d">${p.desc.map(d=>`<p>${d}</p>`).join('')}</div></div>
+<div class="side"><span class="eyebrow">Precio de ${p.op.toLowerCase()}</span><div class="pr">${p.precio}</div>
+<table class="sp">${p.specs.map(s=>`<tr><td>${s[0]}</td><td>${s[1]}</td></tr>`).join('')}</table>
+<a class="btn dk" href="fichas/${p.id}.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16"/></svg>Descargar ficha técnica</a>
+<a class="btn" href="https://wa.me/${WA}?text=${msg}" target="_blank">Pedir informes</a>
+<a class="btn" href="tel:+528180208877">Llamar</a></div></div>`;
+$('#md').classList.add('on');document.body.style.overflow='hidden';history.replaceState(null,'','#'+id)}
+function sh(i){ix=i;$('#gi').src='img/'+cur.ims[i];document.querySelectorAll('.thumbs img').forEach((t,k)=>t.classList.toggle('on',k==i))}
+function nv(d){sh((ix+d+cur.ims.length)%cur.ims.length)}
+function cl(){$('#md').classList.remove('on');document.body.style.overflow='';history.replaceState(null,'',location.pathname)}
+document.addEventListener('keydown',e=>{if(!$('#md').classList.contains('on'))return;if(e.key=='Escape')cl();if(e.key=='ArrowRight')nv(1);if(e.key=='ArrowLeft')nv(-1)});
+const c=k=>D.filter(p=>p.op==k).length;
+$('#cats').innerHTML=`<div><b>${D.length}</b><span>propiedades</span></div><div><b>${c('Venta')}</b><span>en venta</span></div><div><b>${c('Renta')}</b><span>en renta</span></div>`;
+let io;function obs(){io=io||new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});document.querySelectorAll('.rv:not(.in)').forEach(el=>io.observe(el))}
+render();if(location.hash.length>1&&D.find(p=>p.id==location.hash.slice(1)))op(location.hash.slice(1));
+</script>
+</body>
+</html>
