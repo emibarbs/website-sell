@@ -3,133 +3,269 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Puro Paladar Taquería de Culto | Del Valle, CDMX</title>
-<meta name="description" content="Puro Paladar Taquería en Gabriel Mancera 1270, Benito Juárez, CDMX. Carne al fuego, salsas hechas en casa. Pide a domicilio por WhatsApp.">
+<title>Puro Paladar · Taquería de Culto | Del Valle, CDMX</title>
+<meta name="description" content="Puro Paladar Taquería de Culto en Gabriel Mancera 1270, Col. del Valle Sur, CDMX. Tacos de culto, gringas, volcanes, gyros, alambres y más. Menú completo, horario y cómo llegar.">
+<meta property="og:title" content="Puro Paladar · Taquería de Culto">
+<meta property="og:description" content="Fuego y tiempo. Tradición y amor. Gabriel Mancera 1270, Del Valle.">
+<meta property="og:image" content="img/interior.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"Puro Paladar Taquería de Culto","servesCuisine":"Tacos","priceRange":"$100-300","telephone":"+525559396308","address":{"@type":"PostalAddress","streetAddress":"Gabriel Mancera 1270, Col. del Valle Sur","addressLocality":"Benito Juárez, Ciudad de México","postalCode":"03100","addressCountry":"MX"},"geo":{"@type":"GeoCoordinates","latitude":19.3757194,"longitude":-99.1666053},"openingHours":["Mo 14:00-22:00","Tu-Sa 14:00-23:00","Su 14:00-22:00"],"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.6","reviewCount":"87"}}</script>
 <style>
-:root{--red:#c8281e;--yellow:#f6b21b;--dark:#17110d;--cream:#fff6e8;--green:#25d366}
+:root{--cream:#f1e8d8;--paper:#f7f1e6;--terra:#a85f3d;--terra2:#8a4a2c;--orange:#e8501f;--ink:#2a1c14;--green:#25d366}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{font-family:Inter,sans-serif;background:var(--cream);color:var(--dark);line-height:1.55}
+body{font-family:'DM Sans',sans-serif;background:var(--paper);color:var(--ink);line-height:1.55}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:1100px;margin:auto;padding:0 20px}
-nav{position:sticky;top:0;z-index:10;background:rgba(23,17,13,.95);backdrop-filter:blur(6px)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
-.logo{font-family:'Bebas Neue';font-size:28px;color:var(--yellow);letter-spacing:1px}
-.logo span{color:#fff}
-nav ul{display:flex;gap:24px;list-style:none;color:#fff;font-weight:600;font-size:14px}
-@media(max-width:700px){nav ul{display:none}}
-.hero{background:radial-gradient(circle at 80% 20%,#3a1a10 0,var(--dark) 60%);color:#fff;padding:90px 0 110px;position:relative;overflow:hidden}
-.hero:after{content:"";position:absolute;inset:auto 0 0 0;height:18px;background:repeating-linear-gradient(90deg,var(--red) 0 40px,var(--yellow) 40px 80px,#2f8f3a 80px 120px)}
-.tag{display:inline-block;background:var(--yellow);color:var(--dark);font-weight:800;font-size:13px;padding:6px 14px;border-radius:30px;margin-bottom:18px}
-h1{font-family:'Bebas Neue';font-size:clamp(64px,12vw,140px);line-height:.9;letter-spacing:2px}
-h1 em{font-style:normal;color:var(--yellow)}
-.hero p{max-width:520px;margin:22px 0 32px;font-size:18px;opacity:.85}
-.btns{display:flex;gap:14px;flex-wrap:wrap}
-.btn{padding:15px 26px;border-radius:12px;font-weight:800;display:inline-flex;align-items:center;gap:10px;transition:transform .2s}
-.btn:hover{transform:translateY(-3px)}
-.wa{background:var(--green);color:#fff}
-.call{background:#fff;color:var(--dark)}
-.uber{background:#000;color:#fff;border:2px solid #fff}
-section{padding:80px 0}
-h2{font-family:'Bebas Neue';font-size:clamp(42px,7vw,64px);letter-spacing:1px;margin-bottom:10px}
-.sub{opacity:.7;margin-bottom:40px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
-.card{background:#fff;border-radius:18px;padding:28px;box-shadow:0 8px 30px rgba(0,0,0,.06);border-top:6px solid var(--red)}
-.card:nth-child(2){border-color:var(--yellow)}
-.card h3{font-size:22px;margin-bottom:8px}
-.m{list-style:none;margin-top:10px}.m li{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed #e5d9c6}.m b{color:var(--red)}
-.note{margin-top:26px;background:#fff3d6;border:2px dashed var(--yellow);padding:16px 20px;border-radius:12px;font-size:14px}
-.info{background:var(--dark);color:#fff}
-.info .grid{align-items:stretch}
-.box{background:#241a14;border-radius:18px;padding:28px}
-.box h3{color:var(--yellow);font-size:14px;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
-.box p{font-size:18px}
-iframe{width:100%;height:340px;border:0;border-radius:18px;margin-top:22px}
-footer{background:#0d0907;color:#aaa;text-align:center;padding:30px 20px;font-size:14px}
-.float{position:fixed;right:18px;bottom:18px;background:var(--green);color:#fff;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.3);z-index:20;animation:pulse 2s infinite}
-@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(37,211,102,.6)}50%{box-shadow:0 0 0 14px rgba(37,211,102,0)}}
-.reveal{opacity:0;transform:translateY(30px);transition:.7s}
-.reveal.on{opacity:1;transform:none}
+img{display:block;max-width:100%}
+.wrap{max-width:1150px;margin:auto;padding:0 20px}
+.disp{font-family:'Big Shoulders Display',sans-serif;text-transform:uppercase;letter-spacing:1px}
+.spaced{letter-spacing:.35em;text-transform:uppercase;font-size:13px;font-weight:500}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:.3s}
+nav.solid{background:rgba(42,28,20,.96);box-shadow:0 2px 20px rgba(0,0,0,.25)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
+.logo{color:var(--cream);line-height:1}
+.logo b{font-family:'Big Shoulders Display';font-size:30px;letter-spacing:3px;color:#ff8a4c;text-shadow:0 0 18px rgba(255,120,50,.6)}
+.logo small{display:block;font-size:10px;letter-spacing:.45em;opacity:.8}
+nav ul{display:flex;gap:26px;list-style:none;color:var(--cream);font-weight:500;font-size:14px;align-items:center}
+nav .cta{background:var(--orange);padding:9px 16px;border-radius:30px;font-weight:700}
+@media(max-width:760px){nav ul li:not(.k){display:none}}
+.hero{min-height:100vh;display:flex;align-items:flex-end;position:relative;color:var(--cream);background:#1a110c}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.6}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,17,12,.3),rgba(26,17,12,.15) 40%,rgba(26,17,12,.95));z-index:1}
+.hero .wrap{position:relative;z-index:2;padding-bottom:70px;width:100%}
+.stars{color:#ffb36b;font-weight:700;margin-bottom:14px}
+.hero h1{font-size:clamp(70px,15vw,170px);line-height:.85;color:#ff8a4c;text-shadow:0 0 40px rgba(255,110,40,.45)}
+.hero h1 span{display:block;color:var(--cream);font-size:.32em;letter-spacing:.3em;text-shadow:none;margin-top:12px}
+.hero p{max-width:520px;margin:20px 0 30px;font-size:18px;opacity:.9}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{padding:15px 24px;border-radius:40px;font-weight:700;display:inline-flex;align-items:center;gap:9px;transition:transform .2s,box-shadow .2s;font-size:15px}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.2)}
+.b-or{background:var(--orange);color:#fff}
+.b-cr{background:var(--cream);color:var(--ink)}
+.b-wa{background:var(--green);color:#fff}
+.b-ln{border:2px solid currentColor}
+.strip{background:var(--terra);color:var(--cream);overflow:hidden;white-space:nowrap;padding:14px 0;font-size:22px}
+.strip div{display:inline-block;animation:mq 28s linear infinite}
+.strip span{margin:0 28px}
+@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:90px 0}
+.head{text-align:center;margin-bottom:46px}
+.head h2{font-size:clamp(46px,8vw,78px);color:var(--terra);line-height:.95}
+.head .spaced{color:var(--terra2);margin-top:10px;display:block}
+.sun{width:38px;height:38px;margin:14px auto 0;border-radius:50%;background:var(--terra);display:grid;place-items:center;color:var(--cream);font-size:20px}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.about .pics{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.about .pics img{border-radius:16px;height:260px;width:100%;object-fit:cover}
+.about .pics img:first-child{grid-row:span 2;height:532px}
+.about h2{font-size:clamp(44px,6vw,68px);color:var(--terra);line-height:.95;margin:8px 0 18px}
+.quote{font-size:20px;letter-spacing:.12em;line-height:1.8;margin:22px 0}
+.quote b{letter-spacing:.2em}
+@media(max-width:800px){.about{grid-template-columns:1fr}.about .pics img:first-child{height:300px;grid-row:auto}.about .pics img{height:180px}}
+.promos{background:var(--orange);color:#fff}
+.promos .head h2,.promos .head .spaced{color:#fff}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.promo{background:rgba(0,0,0,.14);border:2px solid rgba(255,255,255,.35);border-radius:22px;padding:30px}
+.promo h3{font-size:46px;line-height:1;margin:10px 0 6px}
+.menu{background:var(--cream)}
+.tabs{display:flex;gap:8px;margin-bottom:28px;justify-content:center;flex-wrap:wrap}
+.tab{border:2px solid var(--terra);color:var(--terra);background:none;padding:9px 18px;border-radius:30px;font:700 15px 'Big Shoulders Display';letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;white-space:nowrap}
+.tab.on{background:var(--terra);color:var(--cream)}
+.mlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px;align-items:start}
+.cat{background:var(--paper);border-radius:22px;padding:28px;box-shadow:0 6px 24px rgba(120,70,40,.08)}
+.cat h3{font-size:34px;color:var(--terra);text-align:center}
+.cat .sun{width:30px;height:30px;font-size:15px;margin:6px auto 16px}
+.cat img{border-radius:14px;height:190px;width:100%;object-fit:cover;margin-bottom:14px}
+.it{display:flex;align-items:baseline;gap:6px;padding:6px 0;font-weight:500;letter-spacing:.04em}
+.it:after{content:"";order:2;flex:1;border-bottom:2px dotted rgba(168,95,61,.45)}
+.it b{order:3;font-weight:700}
+.sub3{margin-top:22px;font-size:26px}
+.cnote{text-align:center;color:var(--terra);font-weight:700;margin-top:10px;font-size:14px;letter-spacing:.06em}
+.hide{display:none}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:12px}
+.gal img{width:100%;height:100%;object-fit:cover;border-radius:16px;transition:transform .4s}
+.gal img:hover{transform:scale(1.03)}
+.gal .w{grid-column:span 2}.gal .t{grid-row:span 2}
+@media(max-width:760px){.gal{grid-template-columns:repeat(2,1fr);grid-auto-rows:160px}}
+.reviews .promo{background:var(--cream);color:var(--ink);border-color:transparent}
+.reviews .promo p{font-size:18px}
+.reviews .s{color:var(--orange);font-weight:700;margin-bottom:8px}
+.visit{background:var(--ink);color:var(--cream)}
+.visit .head h2{color:#ff8a4c}.visit .head .spaced{color:var(--cream);opacity:.8}
+.vgrid{display:grid;grid-template-columns:1fr 1.2fr;gap:24px}
+.vbox{background:#3a281d;border-radius:22px;padding:28px;margin-bottom:16px}
+.vbox h3{color:#ffb36b;margin-bottom:8px}
+.vbox p,.vbox li{font-size:17px}
+.vbox ul{list-style:none}
+.vbox li{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.today{color:#ffb36b;font-weight:700}
+iframe{width:100%;height:100%;min-height:420px;border:0;border-radius:22px}
+@media(max-width:800px){.vgrid{grid-template-columns:1fr}}
+footer{background:#140d09;color:#bba;text-align:center;padding:34px 20px;font-size:14px}
+footer .disp{font-size:26px;color:#ff8a4c;letter-spacing:3px}
+.fab{position:fixed;right:18px;bottom:18px;z-index:60;background:var(--green);width:60px;height:60px;border-radius:50%;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.3);animation:pl 2.2s infinite}
+@keyframes pl{0%,100%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}50%{box-shadow:0 0 0 14px rgba(37,211,102,0)}}
+.rv{opacity:0;transform:translateY(28px);transition:.8s}
+.rv.on{opacity:1;transform:none}
 </style>
 </head>
 <body>
-<nav><div class="wrap">
-  <a href="#" class="logo">PURO <span>PALADAR</span></a>
-  <ul><li><a href="#menu">Menú</a></li><li><a href="#pedir">Pedir</a></li><li><a href="#visitanos">Visítanos</a></li></ul>
+
+<nav id="nav"><div class="wrap">
+  <a href="#" class="logo"><b>PALADAR</b><small>taquería de culto</small></a>
+  <ul>
+    <li><a href="#menu">Menú</a></li>
+    <li><a href="#promos">Promos</a></li>
+    <li><a href="#fotos">Fotos</a></li>
+    <li class="k"><a class="cta" href="#visitanos">Cómo llegar</a></li>
+  </ul>
 </div></nav>
 
-<header class="hero"><div class="wrap">
-  <span class="tag">⭐ 4.6 en Google · Del Valle Sur, CDMX</span>
-  <h1>Puro<br><em>Paladar</em><br>Taquería de Culto</h1>
-  <p>Aquí el culto empieza desde la cocina. Carne al fuego, salsas hechas en casa y tacos preparados como deben ser.</p>
-  <div class="btns">
-    <a class="btn wa" href="https://wa.me/525559396308?text=Hola%20Puro%20Paladar%2C%20quiero%20hacer%20un%20pedido" target="_blank">Pedir por WhatsApp</a>
-    <a class="btn call" href="tel:+525559396308">Llamar</a>
+<header class="hero">
+  <img src="img/interior.jpg" alt="Interior de Puro Paladar Taquería de Culto">
+  <div class="wrap">
+    <div class="stars">★★★★★ 4.6 en Google · 87 reseñas</div>
+    <h1 class="disp">Puro Paladar<span>taquería de culto</span></h1>
+    <p>Aquí el culto empieza desde la cocina. Carne al fuego, salsas hechas en casa y tacos preparados como deben ser.</p>
+    <div class="btns">
+      <a class="btn b-or" href="#menu">Ver menú completo</a>
+      <a class="btn b-cr" href="https://www.google.com/maps/dir/?api=1&destination=Puro+Paladar+Taqueria+de+Culto,+Gabriel+Mancera+1270,+CDMX" target="_blank">Cómo llegar</a>
+    </div>
   </div>
-</div></header>
+</header>
 
-<section id="promos" style="background:var(--red);color:#fff;padding:50px 0"><div class="wrap">
-  <h2 class="reveal">Promociones</h2>
-  <div class="grid">
-    <div class="box reveal" style="background:rgba(0,0,0,.2)"><h3>Lunes y martes</h3><p><b>2x1</b> en tacos al pastor</p></div>
-    <div class="box reveal" style="background:rgba(0,0,0,.2)"><h3>Lunes a viernes · 1:30 a 6:00 pm</h3><p>Paquetes de comida desde <b>$130</b></p></div>
+<div class="strip disp"><div>
+  <span>Tradición y amor</span>✦<span>Fuego y tiempo</span>✦<span>Tacos de culto</span>✦<span>Gabriel Mancera 1270</span>✦<span>Tradición y amor</span>✦<span>Fuego y tiempo</span>✦<span>Tacos de culto</span>✦<span>Gabriel Mancera 1270</span>✦
+</div></div>
+
+<section><div class="wrap about">
+  <div class="pics rv">
+    <img src="img/trompo.jpg" alt="Trompo de pastor">
+    <img src="img/pared.jpg" alt="Taquería de culto">
+    <img src="img/salsas.jpg" alt="Salsas de la casa">
   </div>
-</div></section>
-
-<section id="menu"><div class="wrap">
-  <h2 class="reveal">Nuestro menú</h2>
-  <p class="sub reveal">Carne al fuego y salsas de la casa.</p>
-  <div class="grid">
-    <div class="card reveal"><h3>Tacos</h3>
-      <ul class="m"><li>Pastor<b>$33</b></li><li>Coliflor al pastor<b>$35</b></li><li>Suadero trozo<b>$48</b></li><li>Arrachera<b>$58</b></li><li>Milanesa de res<b>$60</b></li><li>La Diez de pastor<b>$293</b></li></ul></div>
-    <div class="card reveal"><h3>Tortas y alambres</h3>
-      <ul class="m"><li>Torta de pastor<b>$87</b></li><li>Alambre de pastor<b>$120</b></li></ul></div>
-  </div>
-  <div class="note reveal"><b>Demo:</b> aquí va el menú completo con fotos reales de sus platillos.</div>
-</div></section>
-
-<section style="background:#fff"><div class="wrap">
-  <h2 class="reveal">Lo que dicen</h2>
-  <p class="sub reveal">⭐ 4.6 de 5 en Google</p>
-  <div class="grid">
-    <div class="card reveal"><p>"Service and food were perfect."</p></div>
-    <div class="card reveal"><p>"All the dishes we ordered were delicious."</p></div>
-    <div class="card reveal"><p>"It's a new family owned taqueria on the corner."</p></div>
+  <div class="rv">
+    <span class="spaced" style="color:var(--terra2)">Nuestra cocina</span>
+    <h2 class="disp">Fuego<br>y tiempo</h2>
+    <p class="quote">Todo comienza con buenos <b>INGREDIENTES</b>.<br>Todo termina con un <b>GRAN TACO</b>.</p>
+    <p>Trompo de pastor, carne al fuego y salsas de la casa en cada mesa. Te esperamos en la esquina de Gabriel Mancera, en la Del Valle.</p>
+    <div class="btns" style="margin-top:24px"><a class="btn b-or" href="#visitanos">Visítanos hoy</a></div>
   </div>
 </div></section>
 
-<section id="pedir" style="background:#fff"><div class="wrap">
-  <h2 class="reveal">Pide como quieras</h2>
-  <p class="sub reveal">Pedidos a domicilio por WhatsApp. Un toque y listo.</p>
-  <div class="btns reveal">
-    <a class="btn wa" href="https://wa.me/525559396308?text=Hola%20Puro%20Paladar%2C%20quiero%20hacer%20un%20pedido" target="_blank">WhatsApp</a>
-    <a class="btn call" style="border:2px solid var(--dark)" href="tel:+525559396308">55 5939 6308</a>
-    <a class="btn" style="background:linear-gradient(45deg,#f58529,#dd2a7b,#8134af);color:#fff" href="https://www.instagram.com/puropaladartaqueria/" target="_blank">Instagram</a>
-    <a class="btn uber" style="border-color:#000" href="https://www.ubereats.com/mx/store/puro-paladar-taqueria/VWdpTe5tTX2RmWpVA_MJFg" target="_blank">Uber Eats</a>
+<section id="promos" class="promos"><div class="wrap">
+  <div class="head rv"><h2 class="disp">Promociones</h2><span class="spaced">para venir con hambre</span></div>
+  <div class="pgrid">
+    <div class="promo rv"><span class="spaced">Lunes y martes</span><h3 class="disp">2x1</h3><p>En tacos al pastor.</p></div>
+    <div class="promo rv"><span class="spaced">Lunes a viernes · 1:30 a 6:00 pm</span><h3 class="disp">Desde $130</h3><p>Paquetes de comida para hacer una pausa como se debe.</p></div>
   </div>
 </div></section>
 
-<section id="visitanos" class="info"><div class="wrap">
-  <h2 class="reveal">Visítanos</h2>
-  <div class="grid">
-    <div class="box reveal"><h3>Dirección</h3><p>Gabriel Mancera 1270, Col. del Valle Sur, Benito Juárez, CDMX</p></div>
-    <div class="box reveal"><h3>Horario</h3><p>Lunes y domingo: 2:00 a 10:00 pm<br>Martes a sábado: 2:00 a 11:00 pm</p></div>
-    <div class="box reveal"><h3>WhatsApp</h3><p><a href="tel:+525559396308">55 5939 6308</a></p></div>
+<section id="menu" class="menu"><div class="wrap">
+  <div class="head rv"><h2 class="disp">Nuestro menú</h2><span class="spaced">tradición y amor</span><div class="sun">✦</div></div>
+  <div class="tabs">
+    <button class="tab on" data-c="all">Todo</button>
+    <button class="tab" data-c="tacos">Tacos</button>
+    <button class="tab" data-c="gringas">Gringas y volcanes</button>
+    <button class="tab" data-c="gyros">Gyros y costras</button>
+    <button class="tab" data-c="alambres">Alambres y tortas</button>
+    <button class="tab" data-c="entradas">Entradas</button>
+    <button class="tab" data-c="bebidas">Bebidas y postres</button>
   </div>
-  <iframe class="reveal" loading="lazy" src="https://maps.google.com/maps?q=Gabriel%20Mancera%201270%2C%20Benito%20Ju%C3%A1rez%2C%2003104%20CDMX&z=16&output=embed"></iframe>
+  <div class="mlist">
+    <div class="cat" data-c="tacos"><img src="img/pastor.jpg" alt="Tacos al pastor"><h3 class="disp">Tacos de culto</h3><div class="sun">✦</div>
+      <div class="it">Suadero<b>$18</b></div><div class="it">Tripa<b>$18</b></div><div class="it">Pastor<b>$33</b></div><div class="it">Longaniza<b>$35</b></div><div class="it">Coliflor al pastor<b>$35</b></div><div class="it">Pollo<b>$40</b></div><div class="it">Chuleta<b>$40</b></div><div class="it">Campechano<b>$40</b></div><div class="it">Bistec<b>$42</b></div><div class="it">Costilla<b>$45</b></div><div class="it">Milanesa pollo<b>$50</b></div><div class="it">Milanesa res<b>$52</b></div><div class="it">Arrachera<b>$55</b></div><div class="it">Sirloin<b>$62</b></div><div class="it">Gaonera<b>$72</b></div><div class="it">La diez de pastor<b>$293</b></div>
+      <p class="cnote">Lechuga en lugar de tortilla</p></div>
+    <div class="cat" data-c="gringas"><img src="img/gringa.jpg" alt="Gringa"><h3 class="disp">Gringas</h3><div class="sun">✦</div>
+      <div class="it">Pastor<b>$85</b></div><div class="it">Pollo<b>$87</b></div><div class="it">Bistec<b>$89</b></div><div class="it">Chuleta<b>$89</b></div><div class="it">Costilla<b>$89</b></div><div class="it">Arrachera<b>$99</b></div><div class="it">Sirloin<b>$109</b></div></div>
+    <div class="cat" data-c="gringas"><img src="img/tacos2.jpg" alt="Volcanes"><h3 class="disp">Volcanes</h3><div class="sun">✦</div>
+      <div class="it">Pastor<b>$60</b></div><div class="it">Pollo<b>$60</b></div><div class="it">Bistec<b>$60</b></div><div class="it">Costilla<b>$60</b></div><div class="it">Chuleta<b>$60</b></div><div class="it">Arrachera<b>$85</b></div></div>
+    <div class="cat" data-c="gyros"><img src="img/gyro.jpg" alt="Gyro con papas"><h3 class="disp">Gyros</h3><div class="sun">✦</div>
+      <div class="it">Vegetariano<b>$150</b></div><div class="it">Pastor<b>$175</b></div><div class="it">Pollo<b>$179</b></div><div class="it">Res<b>$189</b></div></div>
+    <div class="cat" data-c="gyros"><img src="img/costra.jpg" alt="Costra de queso"><h3 class="disp">Costras</h3><div class="sun">✦</div>
+      <div class="it">Pastor<b>$75</b></div><div class="it">Pollo<b>$75</b></div><div class="it">Bistec<b>$75</b></div></div>
+    <div class="cat" data-c="alambres"><img src="img/alambre.jpg" alt="Alambre"><h3 class="disp">Alambres</h3><div class="sun">✦</div>
+      <div class="it">Vegetariana<b>$130</b></div><div class="it">Pastor<b>$135</b></div><div class="it">Pollo<b>$138</b></div><div class="it">Bistec<b>$140</b></div><div class="it">Costilla<b>$140</b></div><div class="it">Chuleta<b>$140</b></div></div>
+    <div class="cat" data-c="alambres"><h3 class="disp">Tortas</h3><div class="sun">✦</div>
+      <div class="it">Buebito<b>$80</b></div><div class="it">Pastor<b>$110</b></div><div class="it">Pollo<b>$112</b></div><div class="it">Bistec<b>$116</b></div><div class="it">Milanesa pollo<b>$126</b></div><div class="it">Milanesa res<b>$128</b></div><div class="it">Arrachera<b>$135</b></div><div class="it">Sirloin<b>$140</b></div>
+      <h3 class="disp sub3">Extras</h3>
+      <div class="it">Queso extra taco<b>$15</b></div><div class="it">Queso extra torta<b>$22</b></div></div>
+    <div class="cat" data-c="entradas"><h3 class="disp">Para compartir</h3><div class="sun">✦</div>
+      <div class="it">Chicharrón de queso<b>$82</b></div><div class="it">Guacamole<b>$79</b></div><div class="it">Papas a la francesa<b>$72</b></div><div class="it">Papas con queso<b>$85</b></div><div class="it">Papas chili beans<b>$124</b></div><div class="it">Cebollitas<b>$45</b></div>
+      <h3 class="disp sub3">Sopas</h3>
+      <div class="it">Consomé de pollo<b>$60</b></div><div class="it">Frijoles charros<b>$60</b></div>
+      <h3 class="disp sub3">Tostadas</h3>
+      <div class="it">Tostada de atún<b>$120</b></div><div class="it">Tostada de salmón<b>$120</b></div></div>
+    <div class="cat" data-c="bebidas"><img src="img/cerveza.jpg" alt="Cervezas"><h3 class="disp">Para acompañar</h3><div class="sun">✦</div>
+      <div class="it">Café de olla<b>$35</b></div><div class="it">Refrescos<b>$42</b></div><div class="it">Agua natural<b>$33</b></div><div class="it">Agua mineral<b>$42</b></div><div class="it">Aguas de sabor<b>$39</b></div>
+      <h3 class="disp sub3">Cerveza</h3>
+      <div class="it">Corona<b>$55</b></div><div class="it">Victoria<b>$55</b></div><div class="it">Pacífico<b>$55</b></div><div class="it">Modelo Especial<b>$59</b></div><div class="it">Modelo Negra<b>$59</b></div><div class="it">Michelob Ultra<b>$59</b></div><div class="it">Michelada<b>$15</b></div><div class="it">Cubana<b>$20</b></div><div class="it">Clamato<b>$30</b></div></div>
+    <div class="cat" data-c="bebidas"><img src="img/postre.jpg" alt="Postre"><h3 class="disp">El final perfecto</h3><div class="sun">✦</div>
+      <div class="it">Pastel<b>$67</b></div><div class="it">Flan con cajeta<b>$67</b></div></div>
+  </div>
 </div></section>
 
-<footer>© Puro Paladar Taquería de Culto · Gabriel Mancera 1270, CDMX</footer>
+<section id="fotos"><div class="wrap">
+  <div class="head rv"><h2 class="disp">Así se vive</h2><span class="spaced">el culto al taco</span></div>
+  <div class="gal rv">
+    <img class="w t" src="img/fachada.jpg" alt="Fachada Puro Paladar">
+    <img src="img/suadero.jpg" alt="Tacos de suadero">
+    <img class="t" src="img/tacos.jpg" alt="Tacos">
+    <img src="img/neon.jpg" alt="Letrero Paladar">
+    <img src="img/barra.jpg" alt="Barra">
+    <img class="w" src="img/noche.jpg" alt="Puro Paladar de noche">
+    <img src="img/trompo.jpg" alt="Trompo">
+  </div>
+</div></section>
 
-<a class="float" href="https://wa.me/525559396308" target="_blank" aria-label="WhatsApp">
+<section class="reviews" style="padding-top:0"><div class="wrap">
+  <div class="head rv"><h2 class="disp">Lo que dicen</h2><span class="spaced">4.6 en Google · 87 reseñas</span></div>
+  <div class="pgrid">
+    <div class="promo rv"><div class="s">★★★★★</div><p>"Service and food were perfect."</p></div>
+    <div class="promo rv"><div class="s">★★★★★</div><p>"All the dishes we ordered were delicious."</p></div>
+    <div class="promo rv"><div class="s">★★★★★</div><p>"It's a new family owned taqueria on the corner."</p></div>
+  </div>
+</div></section>
+
+<section id="visitanos" class="visit"><div class="wrap">
+  <div class="head rv"><h2 class="disp">Visítanos</h2><span class="spaced">te esperamos en la esquina</span></div>
+  <div class="vgrid">
+    <div class="rv">
+      <div class="vbox"><h3 class="spaced">Dirección</h3><p>Gabriel Mancera 1270, Col. del Valle Sur, Benito Juárez, CDMX</p>
+        <div class="btns" style="margin-top:16px"><a class="btn b-or" href="https://www.google.com/maps/dir/?api=1&destination=Puro+Paladar+Taqueria+de+Culto,+Gabriel+Mancera+1270,+CDMX" target="_blank">Cómo llegar</a></div></div>
+      <div class="vbox"><h3 class="spaced">Horario</h3><ul id="hrs">
+        <li data-d="1">Lunes<span>2:00 a 10:00 pm</span></li><li data-d="2">Martes<span>2:00 a 11:00 pm</span></li><li data-d="3">Miércoles<span>2:00 a 11:00 pm</span></li><li data-d="4">Jueves<span>2:00 a 11:00 pm</span></li><li data-d="5">Viernes<span>2:00 a 11:00 pm</span></li><li data-d="6">Sábado<span>2:00 a 11:00 pm</span></li><li data-d="0">Domingo<span>2:00 a 10:00 pm</span></li></ul></div>
+      <div class="vbox"><h3 class="spaced">Pedidos a domicilio</h3><p>WhatsApp 55 5939 6308</p>
+        <div class="btns" style="margin-top:16px">
+          <a class="btn b-wa" href="https://wa.me/525559396308?text=Hola%20Puro%20Paladar%2C%20quiero%20hacer%20un%20pedido" target="_blank">WhatsApp</a>
+          <a class="btn b-ln" href="https://www.instagram.com/puropaladartaqueria/" target="_blank">Instagram</a>
+          <a class="btn b-ln" href="https://www.ubereats.com/mx/store/puro-paladar-taqueria/VWdpTe5tTX2RmWpVA_MJFg" target="_blank">Uber Eats</a>
+        </div></div>
+    </div>
+    <iframe class="rv" loading="lazy" src="https://maps.google.com/maps?q=Puro%20Paladar%20Taqueria%20de%20Culto%2C%20Gabriel%20Mancera%201270%2C%20CDMX&z=16&output=embed" title="Mapa"></iframe>
+  </div>
+</div></section>
+
+<footer>
+  <div class="disp">PALADAR</div>
+  <p class="spaced" style="font-size:11px;margin:6px 0 14px">taquería de culto</p>
+  <p>Gabriel Mancera 1270, Col. del Valle Sur, CDMX · 55 5939 6308</p>
+</footer>
+
+<a class="fab" href="https://wa.me/525559396308" target="_blank" aria-label="WhatsApp">
 <svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>
 </a>
 
 <script>
-const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('on')}),{threshold:.15});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>60));
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('on')}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));t.classList.add('on');
+  const c=t.dataset.c;document.querySelectorAll('.cat').forEach(k=>k.classList.toggle('hide',c!=='all'&&k.dataset.c!==c));
+});
+const li=document.querySelector('#hrs li[data-d="'+new Date().getDay()+'"]');if(li)li.classList.add('today');
 </script>
 </body>
 </html>
