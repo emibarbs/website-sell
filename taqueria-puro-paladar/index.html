@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Puro Paladar Taquería de Culto | Del Valle, CDMX</title>
+<meta name="description" content="Puro Paladar Taquería en Gabriel Mancera 1270, Benito Juárez, CDMX. Carne al fuego, salsas hechas en casa. Pide a domicilio por WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--red:#c8281e;--yellow:#f6b21b;--dark:#17110d;--cream:#fff6e8;--green:#25d366}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Inter,sans-serif;background:var(--cream);color:var(--dark);line-height:1.55}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1100px;margin:auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:10;background:rgba(23,17,13,.95);backdrop-filter:blur(6px)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-family:'Bebas Neue';font-size:28px;color:var(--yellow);letter-spacing:1px}
+.logo span{color:#fff}
+nav ul{display:flex;gap:24px;list-style:none;color:#fff;font-weight:600;font-size:14px}
+@media(max-width:700px){nav ul{display:none}}
+.hero{background:radial-gradient(circle at 80% 20%,#3a1a10 0,var(--dark) 60%);color:#fff;padding:90px 0 110px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;inset:auto 0 0 0;height:18px;background:repeating-linear-gradient(90deg,var(--red) 0 40px,var(--yellow) 40px 80px,#2f8f3a 80px 120px)}
+.tag{display:inline-block;background:var(--yellow);color:var(--dark);font-weight:800;font-size:13px;padding:6px 14px;border-radius:30px;margin-bottom:18px}
+h1{font-family:'Bebas Neue';font-size:clamp(64px,12vw,140px);line-height:.9;letter-spacing:2px}
+h1 em{font-style:normal;color:var(--yellow)}
+.hero p{max-width:520px;margin:22px 0 32px;font-size:18px;opacity:.85}
+.btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn{padding:15px 26px;border-radius:12px;font-weight:800;display:inline-flex;align-items:center;gap:10px;transition:transform .2s}
+.btn:hover{transform:translateY(-3px)}
+.wa{background:var(--green);color:#fff}
+.call{background:#fff;color:var(--dark)}
+.uber{background:#000;color:#fff;border:2px solid #fff}
+section{padding:80px 0}
+h2{font-family:'Bebas Neue';font-size:clamp(42px,7vw,64px);letter-spacing:1px;margin-bottom:10px}
+.sub{opacity:.7;margin-bottom:40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.card{background:#fff;border-radius:18px;padding:28px;box-shadow:0 8px 30px rgba(0,0,0,.06);border-top:6px solid var(--red)}
+.card:nth-child(2){border-color:var(--yellow)}
+.card h3{font-size:22px;margin-bottom:8px}
+.m{list-style:none;margin-top:10px}.m li{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed #e5d9c6}.m b{color:var(--red)}
+.note{margin-top:26px;background:#fff3d6;border:2px dashed var(--yellow);padding:16px 20px;border-radius:12px;font-size:14px}
+.info{background:var(--dark);color:#fff}
+.info .grid{align-items:stretch}
+.box{background:#241a14;border-radius:18px;padding:28px}
+.box h3{color:var(--yellow);font-size:14px;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
+.box p{font-size:18px}
+iframe{width:100%;height:340px;border:0;border-radius:18px;margin-top:22px}
+footer{background:#0d0907;color:#aaa;text-align:center;padding:30px 20px;font-size:14px}
+.float{position:fixed;right:18px;bottom:18px;background:var(--green);color:#fff;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.3);z-index:20;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(37,211,102,.6)}50%{box-shadow:0 0 0 14px rgba(37,211,102,0)}}
+.reveal{opacity:0;transform:translateY(30px);transition:.7s}
+.reveal.on{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a href="#" class="logo">PURO <span>PALADAR</span></a>
+  <ul><li><a href="#menu">Menú</a></li><li><a href="#pedir">Pedir</a></li><li><a href="#visitanos">Visítanos</a></li></ul>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <span class="tag">⭐ 4.6 en Google · Del Valle Sur, CDMX</span>
+  <h1>Puro<br><em>Paladar</em><br>Taquería de Culto</h1>
+  <p>Aquí el culto empieza desde la cocina. Carne al fuego, salsas hechas en casa y tacos preparados como deben ser.</p>
+  <div class="btns">
+    <a class="btn wa" href="https://wa.me/525559396308?text=Hola%20Puro%20Paladar%2C%20quiero%20hacer%20un%20pedido" target="_blank">Pedir por WhatsApp</a>
+    <a class="btn call" href="tel:+525559396308">Llamar</a>
+  </div>
+</div></header>
+
+<section id="promos" style="background:var(--red);color:#fff;padding:50px 0"><div class="wrap">
+  <h2 class="reveal">Promociones</h2>
+  <div class="grid">
+    <div class="box reveal" style="background:rgba(0,0,0,.2)"><h3>Lunes y martes</h3><p><b>2x1</b> en tacos al pastor</p></div>
+    <div class="box reveal" style="background:rgba(0,0,0,.2)"><h3>Lunes a viernes · 1:30 a 6:00 pm</h3><p>Paquetes de comida desde <b>$130</b></p></div>
+  </div>
+</div></section>
+
+<section id="menu"><div class="wrap">
+  <h2 class="reveal">Nuestro menú</h2>
+  <p class="sub reveal">Carne al fuego y salsas de la casa.</p>
+  <div class="grid">
+    <div class="card reveal"><h3>Tacos</h3>
+      <ul class="m"><li>Pastor<b>$33</b></li><li>Coliflor al pastor<b>$35</b></li><li>Suadero trozo<b>$48</b></li><li>Arrachera<b>$58</b></li><li>Milanesa de res<b>$60</b></li><li>La Diez de pastor<b>$293</b></li></ul></div>
+    <div class="card reveal"><h3>Tortas y alambres</h3>
+      <ul class="m"><li>Torta de pastor<b>$87</b></li><li>Alambre de pastor<b>$120</b></li></ul></div>
+  </div>
+  <div class="note reveal"><b>Demo:</b> aquí va el menú completo con fotos reales de sus platillos.</div>
+</div></section>
+
+<section style="background:#fff"><div class="wrap">
+  <h2 class="reveal">Lo que dicen</h2>
+  <p class="sub reveal">⭐ 4.6 de 5 en Google</p>
+  <div class="grid">
+    <div class="card reveal"><p>"Service and food were perfect."</p></div>
+    <div class="card reveal"><p>"All the dishes we ordered were delicious."</p></div>
+    <div class="card reveal"><p>"It's a new family owned taqueria on the corner."</p></div>
+  </div>
+</div></section>
+
+<section id="pedir" style="background:#fff"><div class="wrap">
+  <h2 class="reveal">Pide como quieras</h2>
+  <p class="sub reveal">Pedidos a domicilio por WhatsApp. Un toque y listo.</p>
+  <div class="btns reveal">
+    <a class="btn wa" href="https://wa.me/525559396308?text=Hola%20Puro%20Paladar%2C%20quiero%20hacer%20un%20pedido" target="_blank">WhatsApp</a>
+    <a class="btn call" style="border:2px solid var(--dark)" href="tel:+525559396308">55 5939 6308</a>
+    <a class="btn" style="background:linear-gradient(45deg,#f58529,#dd2a7b,#8134af);color:#fff" href="https://www.instagram.com/puropaladartaqueria/" target="_blank">Instagram</a>
+    <a class="btn uber" style="border-color:#000" href="https://www.ubereats.com/mx/store/puro-paladar-taqueria/VWdpTe5tTX2RmWpVA_MJFg" target="_blank">Uber Eats</a>
+  </div>
+</div></section>
+
+<section id="visitanos" class="info"><div class="wrap">
+  <h2 class="reveal">Visítanos</h2>
+  <div class="grid">
+    <div class="box reveal"><h3>Dirección</h3><p>Gabriel Mancera 1270, Col. del Valle Sur, Benito Juárez, CDMX</p></div>
+    <div class="box reveal"><h3>Horario</h3><p>Lunes y domingo: 2:00 a 10:00 pm<br>Martes a sábado: 2:00 a 11:00 pm</p></div>
+    <div class="box reveal"><h3>WhatsApp</h3><p><a href="tel:+525559396308">55 5939 6308</a></p></div>
+  </div>
+  <iframe class="reveal" loading="lazy" src="https://maps.google.com/maps?q=Gabriel%20Mancera%201270%2C%20Benito%20Ju%C3%A1rez%2C%2003104%20CDMX&z=16&output=embed"></iframe>
+</div></section>
+
+<footer>© Puro Paladar Taquería de Culto · Gabriel Mancera 1270, CDMX</footer>
+
+<a class="float" href="https://wa.me/525559396308" target="_blank" aria-label="WhatsApp">
+<svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>
+</a>
+
+<script>
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('on')}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
